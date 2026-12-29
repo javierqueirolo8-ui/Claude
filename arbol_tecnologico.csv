@@ -1,0 +1,207 @@
+id,area,nombre,era,requiere
+rec_madera,recursos,Madera,1,
+rec_piedra,recursos,Piedra,1,
+rec_arcilla,recursos,Arcilla,1,
+rec_agua,recursos,Agua,1,
+rec_fibras,recursos,Fibras vegetales,1,
+rec_pieles,recursos,Pieles,1,
+rec_plantas,recursos,Plantas y frutos,1,
+rec_caza,recursos,Animales de caza,1,
+rec_sal,recursos,Sal,1,
+rec_arena,recursos,Arena,1,
+rec_caliza,recursos,Caliza,1,
+rec_cuarzo,recursos,Cuarzo y sílice,1,
+rec_mineral_cobre,recursos,Mineral de cobre,1,
+rec_mineral_estano,recursos,Mineral de estaño,1,
+rec_mineral_hierro,recursos,Mineral de hierro,1,
+rec_mineral_cromo,recursos,Mineral de cromo,1,
+rec_mineral_niquel,recursos,Mineral de níquel,1,
+rec_titanio,recursos,Mineral de titanio,1,
+rec_bauxita,recursos,Bauxita,1,
+rec_carbon_mineral,recursos,Carbón mineral,1,
+rec_petroleo,recursos,Petróleo,1,
+rec_gas,recursos,Gas natural,1,
+rec_uranio,recursos,Uranio,1,
+sup_piedras,supervivencia,Piedras sueltas y palos,1,rec_piedra;rec_madera
+sup_tallado,supervivencia,Tallado de piedra,1,sup_piedras
+sup_fuego,supervivencia,Fuego,1,rec_madera
+sup_cuerdas,supervivencia,Cuerdas y fibras,1,rec_fibras
+sup_lanzas,supervivencia,Lanzas,1,sup_tallado;rec_madera;sup_cuerdas
+sup_arco,supervivencia,Arco y flechas,1,sup_lanzas;sup_cuerdas
+sup_ropa,supervivencia,Ropa,1,rec_pieles;sup_cuerdas
+sup_refugio,supervivencia,Refugio,1,rec_madera;sup_cuerdas
+sup_hueso,supervivencia,Hueso y asta,1,sup_tallado;rec_caza
+sup_piedra_pulida,supervivencia,Piedra pulida,1,sup_tallado
+sup_mineria,supervivencia,Minería,2,sup_piedra_pulida;sup_palanca
+sup_telar,supervivencia,Telar,2,sup_cuerdas
+sup_rueda,supervivencia,Rueda,2,rec_madera;sup_piedra_pulida
+sup_palanca,supervivencia,Palanca,2,rec_madera;sup_cuerdas
+sup_polea,supervivencia,Polea,2,sup_palanca;sup_cuerdas
+mat_ceramica,materiales,Cerámica cocida,2,rec_arcilla;sup_fuego;rec_agua
+mat_horno_alfarero,materiales,Horno de alfarero,2,mat_ceramica;ene_lena
+mat_ladrillo,materiales,Ladrillo,2,mat_horno_alfarero;rec_arcilla
+mat_cal,materiales,Cal,2,mat_horno_alfarero;rec_caliza
+mat_mortero,materiales,Mortero,2,mat_cal;rec_arena
+mat_cobre,materiales,Fundición de cobre,2,mat_horno_alfarero;rec_mineral_cobre;sup_mineria
+mat_bronce,materiales,Bronce,2,mat_cobre;rec_mineral_estano
+mat_vidrio,materiales,Vidrio,2,mat_horno_alfarero;rec_arena
+mat_hierro,materiales,Hierro,3,mat_horno_alfarero;rec_mineral_hierro;sup_mineria;ene_carbon_vegetal;ene_fuelle
+mat_alto_horno,materiales,Alto horno,3,mat_hierro;ene_rueda_hidraulica
+mat_hierro_colado,materiales,Hierro colado,3,mat_alto_horno
+mat_acero,materiales,Acero,3,mat_hierro;ene_carbon_vegetal
+mat_coque,materiales,Coque,4,ene_carbon_mineral;mat_horno_alfarero
+mat_bessemer,materiales,Acero Bessemer,4,mat_acero;mat_coque;mat_alto_horno
+mat_cemento,materiales,Cemento,4,mat_cal;rec_arcilla;ene_vapor
+mat_hormigon_armado,materiales,Hormigón armado,5,mat_cemento;mat_bessemer
+mat_aluminio,materiales,Aluminio,5,rec_bauxita;ene_generador;cie_quimica
+mat_polimeros,materiales,Polímeros y plásticos,5,rec_petroleo;ene_refinacion;cie_quimica
+mat_silicio_metalurgico,materiales,Silicio metalúrgico,5,rec_cuarzo;ene_red_electrica
+mat_silicio_ultrapuro,materiales,Silicio ultrapuro,5,mat_silicio_metalurgico;cie_quimica
+mat_aleaciones,materiales,Aleaciones especiales,5,mat_acero;rec_mineral_cromo;rec_mineral_niquel
+mat_titanio,materiales,Titanio metálico,5,rec_titanio;ene_red_electrica
+mat_fibra_vidrio,materiales,Fibra de vidrio,5,mat_vidrio;mat_polimeros
+ene_lena,energia,Leña,1,rec_madera;sup_fuego
+ene_carbon_vegetal,energia,Carbón vegetal,1,ene_lena
+ene_fuelle,energia,Fuelle,2,rec_pieles;rec_madera
+ene_animales_traccion,energia,Animales de tracción,2,ali_dom_animales
+ene_vela,energia,Vela,2,sup_telar;rec_madera
+ene_rueda_hidraulica,energia,Rueda hidráulica,3,sup_rueda;rec_agua;rec_madera
+ene_molino_viento,energia,Molino de viento,3,sup_telar;sup_rueda
+ene_carbon_mineral,energia,Explotación de carbón mineral,4,rec_carbon_mineral;sup_mineria
+ene_vapor,energia,Máquina de vapor,4,mat_hierro_colado;ene_carbon_mineral
+ene_baterias,energia,Baterías,4,cie_quimica;mat_cobre
+ene_generador,energia,Generador eléctrico,4,cie_electromagnetismo;mat_cobre;ene_vapor
+ene_red_electrica,energia,Red eléctrica,5,ene_generador;mat_cobre
+ene_perforacion,energia,Perforación de pozos de petróleo,4,mat_acero;ene_vapor;rec_petroleo
+ene_refinacion,energia,Refinación de petróleo,5,rec_petroleo;cie_quimica;ene_perforacion
+ene_motor_combustion,energia,Motor de combustión,5,ene_refinacion;mat_acero;ind_mecanizado
+ene_hidroelectrica,energia,Hidroeléctrica,5,ene_generador;mat_hormigon_armado;rec_agua
+ene_fision,energia,Fisión nuclear,6,cie_fisica_nuclear;rec_uranio;ene_red_electrica
+ene_solar,energia,Energía solar,6,mat_silicio_ultrapuro;ene_red_electrica
+ene_eolica_moderna,energia,Eólica moderna,6,ene_red_electrica;mat_fibra_vidrio
+ali_agua_basica,alimentacion,Recolección de agua,1,rec_agua
+ali_recoleccion,alimentacion,Recolección de plantas,1,rec_plantas
+ali_caza_pesca,alimentacion,Caza y pesca,1,sup_lanzas;sup_cuerdas
+ali_coccion,alimentacion,Cocción,1,sup_fuego;ali_recoleccion
+ali_hervir,alimentacion,Hervir agua,2,sup_fuego;mat_ceramica;ali_agua_basica
+ali_pozos,alimentacion,Pozos y cisternas,2,sup_piedra_pulida;sup_palanca;ali_agua_basica
+ali_dom_plantas,alimentacion,Domesticación de plantas,2,ali_recoleccion;sup_piedra_pulida
+ali_dom_animales,alimentacion,Domesticación de animales,2,ali_caza_pesca;sup_refugio
+ali_graneros,alimentacion,Graneros,2,mat_ceramica;rec_madera;ali_dom_plantas
+ali_conserva,alimentacion,Conserva y fermentación,2,mat_ceramica;rec_sal;ali_graneros
+ali_arado,alimentacion,Arado,2,ali_dom_plantas;ene_animales_traccion;mat_bronce
+ali_riego,alimentacion,Riego,2,ali_arado;ali_pozos
+ali_letrinas,alimentacion,Letrinas,2,ali_pozos;sup_refugio
+ali_filtro,alimentacion,Filtro de arena y carbón,2,rec_arena;ene_carbon_vegetal;mat_ceramica
+ali_acueducto,alimentacion,Acueductos,2,mat_mortero;cie_geometria
+ali_rotacion,alimentacion,Rotación de cultivos,3,ali_arado;cie_aritmetica
+ali_cloacas,alimentacion,Cloacas,3,ali_acueducto;mat_ladrillo;ali_letrinas
+ali_cloro,alimentacion,Cloración del agua,4,cie_quimica;rec_sal;ene_generador
+ali_fertilizantes,alimentacion,Fertilizantes químicos,5,cie_quimica;rec_gas;ene_red_electrica
+ali_refrigeracion,alimentacion,Refrigeración,5,ene_red_electrica;cie_termodinamica
+ali_mecanizacion,alimentacion,Mecanización agrícola,5,ene_motor_combustion;mat_acero
+ali_cultivos_mejorados,alimentacion,Cultivos mejorados,6,med_genetica;cie_estadistica
+cie_conteo,ciencia,Conteo,1,
+cie_escritura,ciencia,Escritura,2,cie_conteo;rec_arcilla
+cie_aritmetica,ciencia,Aritmética,2,cie_escritura
+cie_geometria,ciencia,Geometría,2,cie_aritmetica
+cie_astronomia,ciencia,Astronomía,2,cie_geometria
+cie_algebra,ciencia,Álgebra,3,cie_aritmetica
+cie_papel,ciencia,Papel,3,rec_fibras;rec_agua;cie_escritura
+cie_imprenta,ciencia,Imprenta,3,cie_papel;mat_hierro
+cie_metodo,ciencia,Método científico,3,cie_imprenta;cie_algebra
+cie_calculo,ciencia,Cálculo,4,cie_algebra;cie_geometria
+cie_estadistica,ciencia,Estadística y probabilidad,4,cie_algebra
+cie_quimica,ciencia,Química,4,cie_metodo;mat_vidrio
+cie_termodinamica,ciencia,Termodinámica,4,cie_calculo;ene_vapor
+cie_electromagnetismo,ciencia,Electromagnetismo,4,cie_calculo;mat_cobre
+cie_cuantica,ciencia,Física cuántica,5,cie_calculo;cie_electromagnetismo
+cie_fisica_nuclear,ciencia,Física nuclear,5,cie_cuantica;cie_quimica
+cie_logica_boole,ciencia,Lógica de Boole,5,cie_algebra
+cie_info,ciencia,Teoría de la información,5,cie_estadistica;cie_logica_boole
+cie_bioquimica,ciencia,Bioquímica,5,cie_quimica;med_microscopio
+ind_taller,industria,Taller artesanal,2,mat_bronce
+ind_forja,industria,Forja,3,mat_hierro
+ind_torno,industria,Torno,3,ind_forja;sup_rueda;cie_geometria
+ind_mecanizado,industria,Mecanizado de precisión,4,ind_torno;mat_acero;cie_calculo
+ind_piezas,industria,Piezas intercambiables,4,ind_mecanizado;cie_aritmetica
+ind_telar_mec,industria,Telar mecánico,4,ene_vapor;mat_hierro_colado;sup_telar
+ind_fabrica,industria,Fábrica,4,ene_vapor;ind_piezas
+ind_montaje,industria,Línea de montaje,5,ind_fabrica;ene_red_electrica
+ind_calidad,industria,Control de calidad estadístico,5,cie_estadistica;ind_fabrica
+ind_maq_electrica,industria,Maquinaria eléctrica,5,ene_red_electrica;mat_acero
+ind_cnc,industria,Control numérico (CNC),6,cmp_computadora;ind_mecanizado
+ind_robotica,industria,Robótica industrial,6,ind_cnc;cmp_sensores;ind_maq_electrica
+ind_logistica,industria,Logística global,6,tra_contenedores;cmp_computadora
+cmp_fotorresina,computacion,Fotorresina,5,mat_polimeros;cie_quimica
+cmp_litografia,computacion,Fotolitografía,5,cmp_fotorresina;cie_cuantica;mat_vidrio
+cmp_reles_tubos,computacion,Relés y tubos de vacío,5,ene_red_electrica;mat_vidrio;cie_electromagnetismo
+cmp_valvulas_pc,computacion,Computadora de válvulas,5,cmp_reles_tubos;cie_logica_boole
+cmp_transistor,computacion,Transistor,5,mat_silicio_ultrapuro;cie_cuantica
+cmp_pcb,computacion,Circuito impreso,5,mat_polimeros;mat_cobre;mat_fibra_vidrio;cmp_fotorresina
+cmp_ci,computacion,Circuito integrado,6,cmp_transistor;cmp_litografia
+cmp_microprocesador,computacion,Microprocesador,6,cmp_ci;cie_logica_boole
+cmp_memoria,computacion,Memoria RAM y almacenamiento,6,cmp_ci
+cmp_smt,computacion,Montaje superficial (SMT),6,cmp_pcb;ind_calidad
+cmp_placa_base,computacion,Placa base,6,cmp_pcb;cmp_microprocesador;cmp_smt
+cmp_fuente,computacion,Fuente de poder,6,ene_red_electrica;cmp_transistor
+cmp_computadora,computacion,Computadora personal,6,cmp_placa_base;cmp_memoria;cmp_fuente
+cmp_lenguajes,computacion,Lenguajes de programación,5,cmp_valvulas_pc;cie_logica_boole
+cmp_so,computacion,Sistema operativo,6,cmp_lenguajes;cmp_computadora
+cmp_redes,computacion,Redes de computadoras,6,cmp_computadora;tra_telefono
+cmp_sensores,computacion,Sensores,6,cmp_ci;cie_cuantica
+cmp_pantallas,computacion,Pantallas,6,mat_silicio_ultrapuro;mat_vidrio;cmp_ci
+cmp_ia,computacion,Computación distribuida e IA,6,cmp_redes;cmp_so;cie_estadistica
+tra_senda,transporte,Sendas y caminos,1,
+tra_canoa,transporte,Canoa y balsa,1,rec_madera;sup_piedra_pulida
+tra_animales_carga,transporte,Animales de carga,2,ali_dom_animales
+tra_carro,transporte,Carro,2,sup_rueda;ene_animales_traccion
+tra_barco_vela,transporte,Barco de vela,2,ene_vela;tra_canoa
+tra_rutas,transporte,Rutas comerciales,2,tra_senda;tra_carro;eco_moneda
+tra_brujula,transporte,Brújula,3,cie_astronomia;mat_hierro
+tra_carabela,transporte,Carabela,3,tra_barco_vela;tra_brujula;mat_hierro
+tra_caminos,transporte,Caminos pavimentados y puentes,3,mat_mortero;tra_rutas;cie_geometria
+tra_correo,transporte,Correo,3,tra_caminos;cie_escritura
+tra_vapor_barco,transporte,Barco a vapor,4,ene_vapor;mat_hierro_colado
+tra_ferrocarril,transporte,Ferrocarril,4,ene_vapor;mat_bessemer
+tra_telegrafo,transporte,Telégrafo,4,cie_electromagnetismo;mat_cobre;ene_baterias
+tra_telefono,transporte,Teléfono,5,tra_telegrafo;ene_red_electrica
+tra_radio,transporte,Radio,5,cie_electromagnetismo;cmp_reles_tubos
+tra_tv,transporte,Televisión,5,tra_radio;cmp_reles_tubos
+tra_automovil,transporte,Automóvil,5,ene_motor_combustion;tra_caminos;mat_acero
+tra_aviacion,transporte,Aviación,5,ene_motor_combustion;mat_aluminio;cie_calculo
+tra_contenedores,transporte,Contenedores y puertos,5,mat_acero;tra_vapor_barco;ind_montaje
+tra_internet,transporte,Internet,6,cmp_redes;tra_telefono
+tra_moviles,transporte,Telefonía móvil,6,tra_radio;cmp_ci;ene_baterias
+med_hierbas,medicina,Hierbas medicinales,1,rec_plantas
+med_heridas,medicina,Curación de heridas,1,med_hierbas;sup_fuego
+med_cirugia,medicina,Cirugía básica,2,mat_bronce;med_heridas
+med_parteras,medicina,Parteras,2,cie_escritura;med_hierbas
+med_hospitales,medicina,Hospitales,3,med_cirugia;mat_ladrillo;eco_impuestos
+med_microscopio,medicina,Microscopio,3,mat_vidrio;cie_geometria
+med_epidemias,medicina,Observación de epidemias,4,ali_cloacas;cie_estadistica
+med_germenes,medicina,Teoría de los gérmenes,4,med_microscopio;cie_metodo
+med_antisepticos,medicina,Antisépticos,4,med_germenes;cie_quimica
+med_vacunas,medicina,Vacunas,4,med_germenes
+med_anestesia,medicina,Anestesia,4,cie_quimica;med_hospitales
+med_rayosx,medicina,Rayos X,5,cie_electromagnetismo;cmp_reles_tubos
+med_antibioticos,medicina,Antibióticos,5,med_germenes;cie_bioquimica
+med_genetica,medicina,Genética y ADN,5,cie_bioquimica;med_microscopio
+med_trasplantes,medicina,Trasplantes,5,med_cirugia;med_anestesia;med_antibioticos
+med_imagen,medicina,Resonancia y tomografía,6,cmp_computadora;cie_cuantica;med_rayosx
+med_ing_genetica,medicina,Ingeniería genética,6,med_genetica;cmp_computadora
+med_personalizada,medicina,Medicina personalizada,6,med_ing_genetica;cmp_ia
+eco_liderazgo,economia,Liderazgo y jefatura,1,
+eco_leyes,economia,Leyes escritas,2,cie_escritura;eco_liderazgo
+eco_impuestos,economia,Impuestos,2,eco_leyes;cie_aritmetica
+eco_moneda,economia,Moneda,2,mat_cobre;cie_escritura;eco_leyes
+eco_contabilidad,economia,Contabilidad,3,cie_algebra;cie_escritura
+eco_banca,economia,Banca,3,eco_moneda;eco_contabilidad
+eco_aranceles,economia,Aranceles y comercio exterior,3,eco_moneda;tra_rutas;eco_leyes
+eco_plan_urbano,economia,Planificación urbana,3,eco_leyes;ali_cloacas;cie_geometria
+eco_sociedades,economia,Sociedades y acciones,4,eco_contabilidad;eco_leyes;eco_banca
+eco_seguros,economia,Seguros,4,cie_estadistica;eco_contabilidad
+eco_banco_central,economia,Banco central,5,eco_banca;cie_estadistica
+eco_estadistica_econ,economia,Estadística económica,5,cie_estadistica;tra_telefono
+eco_plan_central,economia,Planificación central,5,eco_estadistica_econ;eco_leyes
+eco_mercados_globales,economia,Mercados financieros globales,6,cmp_redes;eco_banco_central
