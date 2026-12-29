@@ -68,16 +68,16 @@ ene_vela,energia,Vela,2,sup_telar;rec_madera
 ene_rueda_hidraulica,energia,Rueda hidráulica,3,sup_rueda;rec_agua;rec_madera
 ene_molino_viento,energia,Molino de viento,3,sup_telar;sup_rueda
 ene_carbon_mineral,energia,Explotación de carbón mineral,4,rec_carbon_mineral;sup_mineria
-ene_vapor,energia,Máquina de vapor,4,mat_hierro_colado;ene_carbon_mineral
+ene_vapor,energia,Máquina de vapor,4,mat_hierro_colado;ene_carbon_mineral;min_bomba_atmosferica
 ene_baterias,energia,Baterías,4,cie_quimica;mat_cobre
 ene_generador,energia,Generador eléctrico,4,cie_electromagnetismo;mat_cobre;ene_vapor
-ene_red_electrica,energia,Red eléctrica,5,ene_generador;mat_cobre
+ene_red_electrica,energia,Red eléctrica,5,ene_generador;mat_cobre;ene_corriente_alterna;met_trefilado
 ene_perforacion,energia,Perforación de pozos de petróleo,4,mat_acero;ene_vapor;rec_petroleo
 ene_refinacion,energia,Refinación de petróleo,5,rec_petroleo;cie_quimica;ene_perforacion
 ene_motor_combustion,energia,Motor de combustión,5,ene_refinacion;mat_acero;ind_mecanizado
 ene_hidroelectrica,energia,Hidroeléctrica,5,ene_generador;mat_hormigon_armado;rec_agua
 ene_fision,energia,Fisión nuclear,6,cie_fisica_nuclear;rec_uranio;ene_red_electrica
-ene_solar,energia,Energía solar,6,mat_silicio_ultrapuro;ene_red_electrica
+ene_solar,energia,Energía solar,6,mat_silicio_ultrapuro;ene_red_electrica;cmp_diodo_semiconductor
 ene_eolica_moderna,energia,Eólica moderna,6,ene_red_electrica;mat_fibra_vidrio
 ali_agua_basica,alimentacion,Recolección de agua,1,rec_agua
 ali_recoleccion,alimentacion,Recolección de plantas,1,rec_plantas
@@ -97,7 +97,7 @@ ali_acueducto,alimentacion,Acueductos,2,mat_mortero;cie_geometria
 ali_rotacion,alimentacion,Rotación de cultivos,3,ali_arado;cie_aritmetica
 ali_cloacas,alimentacion,Cloacas,3,ali_acueducto;mat_ladrillo;ali_letrinas
 ali_cloro,alimentacion,Cloración del agua,4,cie_quimica;rec_sal;ene_generador
-ali_fertilizantes,alimentacion,Fertilizantes químicos,5,cie_quimica;rec_gas;ene_red_electrica
+ali_fertilizantes,alimentacion,Fertilizantes químicos,5,cie_quimica;rec_gas;ene_red_electrica;quim_haber_bosch;quim_acido_nitrico
 ali_refrigeracion,alimentacion,Refrigeración,5,ene_red_electrica;cie_termodinamica
 ali_mecanizacion,alimentacion,Mecanización agrícola,5,ene_motor_combustion;mat_acero
 ali_cultivos_mejorados,alimentacion,Cultivos mejorados,6,med_genetica;cie_estadistica
@@ -131,27 +131,27 @@ ind_montaje,industria,Línea de montaje,5,ind_fabrica;ene_red_electrica
 ind_calidad,industria,Control de calidad estadístico,5,cie_estadistica;ind_fabrica
 ind_maq_electrica,industria,Maquinaria eléctrica,5,ene_red_electrica;mat_acero
 ind_cnc,industria,Control numérico (CNC),6,cmp_computadora;ind_mecanizado
-ind_robotica,industria,Robótica industrial,6,ind_cnc;cmp_sensores;ind_maq_electrica
+ind_robotica,industria,Robótica industrial,6,ind_cnc;cmp_sensores;ind_maq_electrica;ind_plc
 ind_logistica,industria,Logística global,6,tra_contenedores;cmp_computadora
 cmp_fotorresina,computacion,Fotorresina,5,mat_polimeros;cie_quimica
-cmp_litografia,computacion,Fotolitografía,5,cmp_fotorresina;cie_cuantica;mat_vidrio
-cmp_reles_tubos,computacion,Relés y tubos de vacío,5,ene_red_electrica;mat_vidrio;cie_electromagnetismo
+cmp_litografia,computacion,Fotolitografía,5,cmp_fotorresina;cie_cuantica;mat_vidrio;opt_lente_acromatica
+cmp_reles_tubos,computacion,Relés y tubos de vacío,5,ene_red_electrica;mat_vidrio;cie_electromagnetismo;cmp_triodo
 cmp_valvulas_pc,computacion,Computadora de válvulas,5,cmp_reles_tubos;cie_logica_boole
-cmp_transistor,computacion,Transistor,5,mat_silicio_ultrapuro;cie_cuantica
-cmp_pcb,computacion,Circuito impreso,5,mat_polimeros;mat_cobre;mat_fibra_vidrio;cmp_fotorresina
-cmp_ci,computacion,Circuito integrado,6,cmp_transistor;cmp_litografia
-cmp_microprocesador,computacion,Microprocesador,6,cmp_ci;cie_logica_boole
-cmp_memoria,computacion,Memoria RAM y almacenamiento,6,cmp_ci
+cmp_transistor,computacion,Transistor,5,mat_silicio_ultrapuro;cie_cuantica;cmp_dopaje;cmp_diodo_semiconductor
+cmp_pcb,computacion,Circuito impreso,5,mat_polimeros;mat_cobre;mat_fibra_vidrio;cmp_fotorresina;cmp_laminado_fr4
+cmp_ci,computacion,Circuito integrado,6,cmp_transistor;cmp_litografia;cmp_oxidacion_termica
+cmp_microprocesador,computacion,Microprocesador,6,cmp_ci;cie_logica_boole;cmp_mosfet;cmp_encapsulado
+cmp_memoria,computacion,Memoria RAM y almacenamiento,6,cmp_ci;cmp_dram;cmp_flash
 cmp_smt,computacion,Montaje superficial (SMT),6,cmp_pcb;ind_calidad
-cmp_placa_base,computacion,Placa base,6,cmp_pcb;cmp_microprocesador;cmp_smt
-cmp_fuente,computacion,Fuente de poder,6,ene_red_electrica;cmp_transistor
-cmp_computadora,computacion,Computadora personal,6,cmp_placa_base;cmp_memoria;cmp_fuente
+cmp_placa_base,computacion,Placa base,6,cmp_pcb;cmp_microprocesador;cmp_smt;cmp_pcb_multicapa;cmp_condensador;cmp_inductor;cmp_resistor;cmp_soldadura_reflujo
+cmp_fuente,computacion,Fuente de poder,6,ene_red_electrica;cmp_transistor;cmp_electronica_potencia
+cmp_computadora,computacion,Computadora personal,6,cmp_placa_base;cmp_memoria;cmp_fuente;cmp_disco_magnetico
 cmp_lenguajes,computacion,Lenguajes de programación,5,cmp_valvulas_pc;cie_logica_boole
 cmp_so,computacion,Sistema operativo,6,cmp_lenguajes;cmp_computadora
 cmp_redes,computacion,Redes de computadoras,6,cmp_computadora;tra_telefono
 cmp_sensores,computacion,Sensores,6,cmp_ci;cie_cuantica
 cmp_pantallas,computacion,Pantallas,6,mat_silicio_ultrapuro;mat_vidrio;cmp_ci
-cmp_ia,computacion,Computación distribuida e IA,6,cmp_redes;cmp_so;cie_estadistica
+cmp_ia,computacion,Computación distribuida e IA,6,cmp_redes;cmp_so;cie_estadistica;sof_aprendizaje_profundo
 tra_senda,transporte,Sendas y caminos,1,
 tra_canoa,transporte,Canoa y balsa,1,rec_madera;sup_piedra_pulida
 tra_animales_carga,transporte,Animales de carga,2,ali_dom_animales
@@ -163,16 +163,16 @@ tra_carabela,transporte,Carabela,3,tra_barco_vela;tra_brujula;mat_hierro
 tra_caminos,transporte,Caminos pavimentados y puentes,3,mat_mortero;tra_rutas;cie_geometria
 tra_correo,transporte,Correo,3,tra_caminos;cie_escritura
 tra_vapor_barco,transporte,Barco a vapor,4,ene_vapor;mat_hierro_colado
-tra_ferrocarril,transporte,Ferrocarril,4,ene_vapor;mat_bessemer
+tra_ferrocarril,transporte,Ferrocarril,4,ene_vapor;mat_bessemer;min_rieles
 tra_telegrafo,transporte,Telégrafo,4,cie_electromagnetismo;mat_cobre;ene_baterias
 tra_telefono,transporte,Teléfono,5,tra_telegrafo;ene_red_electrica
 tra_radio,transporte,Radio,5,cie_electromagnetismo;cmp_reles_tubos
-tra_tv,transporte,Televisión,5,tra_radio;cmp_reles_tubos
-tra_automovil,transporte,Automóvil,5,ene_motor_combustion;tra_caminos;mat_acero
-tra_aviacion,transporte,Aviación,5,ene_motor_combustion;mat_aluminio;cie_calculo
+tra_tv,transporte,Televisión,5,tra_radio;cmp_reles_tubos;cmp_tubo_catodico
+tra_automovil,transporte,Automóvil,5,ene_motor_combustion;tra_caminos;mat_acero;tra_neumatico;ind_rodamientos
+tra_aviacion,transporte,Aviación,5,ene_motor_combustion;mat_aluminio;cie_calculo;cie_aerodinamica
 tra_contenedores,transporte,Contenedores y puertos,5,mat_acero;tra_vapor_barco;ind_montaje
-tra_internet,transporte,Internet,6,cmp_redes;tra_telefono
-tra_moviles,transporte,Telefonía móvil,6,tra_radio;cmp_ci;ene_baterias
+tra_internet,transporte,Internet,6,cmp_redes;tra_telefono;sof_tcpip;tra_cable_fibra
+tra_moviles,transporte,Telefonía móvil,6,tra_radio;cmp_ci;ene_baterias;tra_red_celular
 med_hierbas,medicina,Hierbas medicinales,1,rec_plantas
 med_heridas,medicina,Curación de heridas,1,med_hierbas;sup_fuego
 med_cirugia,medicina,Cirugía básica,2,mat_bronce;med_heridas
@@ -186,10 +186,10 @@ med_vacunas,medicina,Vacunas,4,med_germenes
 med_anestesia,medicina,Anestesia,4,cie_quimica;med_hospitales
 med_rayosx,medicina,Rayos X,5,cie_electromagnetismo;cmp_reles_tubos
 med_antibioticos,medicina,Antibióticos,5,med_germenes;cie_bioquimica
-med_genetica,medicina,Genética y ADN,5,cie_bioquimica;med_microscopio
+med_genetica,medicina,Genética y ADN,5,cie_bioquimica;med_microscopio;med_adn_estructura
 med_trasplantes,medicina,Trasplantes,5,med_cirugia;med_anestesia;med_antibioticos
 med_imagen,medicina,Resonancia y tomografía,6,cmp_computadora;cie_cuantica;med_rayosx
-med_ing_genetica,medicina,Ingeniería genética,6,med_genetica;cmp_computadora
+med_ing_genetica,medicina,Ingeniería genética,6,med_genetica;cmp_computadora;med_adn_recombinante
 med_personalizada,medicina,Medicina personalizada,6,med_ing_genetica;cmp_ia
 eco_liderazgo,economia,Liderazgo y jefatura,1,
 eco_leyes,economia,Leyes escritas,2,cie_escritura;eco_liderazgo
@@ -204,7 +204,7 @@ eco_seguros,economia,Seguros,4,cie_estadistica;eco_contabilidad
 eco_banco_central,economia,Banco central,5,eco_banca;cie_estadistica
 eco_estadistica_econ,economia,Estadística económica,5,cie_estadistica;tra_telefono
 eco_plan_central,economia,Planificación central,5,eco_estadistica_econ;eco_leyes
-eco_mercados_globales,economia,Mercados financieros globales,6,cmp_redes;eco_banco_central
+eco_mercados_globales,economia,Mercados financieros globales,6,cmp_redes;eco_banco_central;sof_base_relacional
 rec_azufre,recursos,Azufre,1,
 rec_mineral_plomo,recursos,Mineral de plomo,1,
 quim_acido_sulfurico,quimica,Ácido sulfúrico (cámaras de plomo),4,cie_quimica;rec_azufre;rec_mineral_plomo;mat_vidrio
@@ -269,4 +269,342 @@ agr_revolucion_verde,agricultura,Revolución verde,5,agr_semillas_hibridas;ali_f
 agr_silos,agricultura,Silos de hormigón,5,mat_hormigon_armado;ali_graneros
 agr_ganaderia_intensiva,agricultura,Ganadería intensiva,5,ali_dom_animales;ali_refrigeracion
 agr_pesca_industrial,agricultura,Pesca industrial,5,tra_vapor_barco;ali_refrigeracion
-agr_precision,agricultura,Agricultura de precisión,6,cmp_sensores;agr_tractor;cmp_redes
+agr_precision,agricultura,Agricultura de precisión,6,cmp_sensores;agr_tractor;cmp_redes;esp_navegacion_satelital
+rec_salitre,recursos,Salitre,1,
+rec_grafito,recursos,Grafito,1,
+rec_litio,recursos,Mineral de litio,1,
+rec_tierras_raras,recursos,Tierras raras,1,
+rec_tungsteno,recursos,Mineral de tungsteno,1,
+rec_mercurio,recursos,Mercurio,1,
+rec_magnetita,recursos,Magnetita,1,
+rec_oro,recursos,Oro,1,
+rec_mineral_zinc,recursos,Mineral de zinc,1,
+rec_latex,recursos,Látex natural,1,
+rec_diamante,recursos,Diamante natural,1,
+opt_espejo,optica,Espejos de metal pulido,2,mat_bronce
+opt_vidrio_soplado,optica,Vidrio soplado,2,mat_vidrio;mat_ceramica
+mat_hierro_meteorico,materiales,Hierro meteórico trabajado,2,sup_fuego;sup_piedra_pulida
+opt_vidrio_claro,optica,Vidrio transparente,3,mat_vidrio;opt_vidrio_soplado
+opt_pulido_lentes,optica,Tallado y pulido de lentes,3,opt_vidrio_claro;rec_arena
+opt_anteojos,optica,Anteojos,3,opt_pulido_lentes
+opt_teoria,optica,Óptica geométrica,3,cie_geometria;opt_pulido_lentes
+opt_telescopio,optica,Telescopio refractor,3,opt_pulido_lentes;opt_teoria
+opt_telescopio_reflector,optica,Telescopio reflector,3,opt_telescopio;opt_espejo
+opt_vidrio_optico,optica,Vidrio óptico homogéneo,4,opt_vidrio_claro;cie_quimica
+opt_lente_acromatica,optica,Lente acromática,4,opt_vidrio_optico;opt_teoria
+opt_espectroscopio,optica,Espectroscopio,4,opt_vidrio_optico;cie_quimica
+opt_fotografia,optica,Fotografía química,4,cie_quimica;opt_lente_acromatica
+opt_pelicula,optica,Película fotográfica,4,opt_fotografia;quim_nitrocelulosa
+opt_cine,optica,Cine,4,opt_pelicula;ind_piezas;opt_lampara_arco
+opt_lampara_arco,optica,Lámpara de arco,4,cie_electromagnetismo;ene_baterias;rec_grafito
+opt_microscopio_electronico,optica,Microscopio electrónico,5,cie_cuantica;cmp_reles_tubos;ins_bomba_difusion
+opt_laser,optica,Láser,6,cie_cuantica;opt_vidrio_optico;opt_recubrimientos
+opt_recubrimientos,optica,Recubrimientos ópticos,5,ins_bomba_difusion;opt_vidrio_optico
+opt_fibra_optica,optica,Fibra óptica de baja pérdida,6,opt_laser;quim_silice_sintetica
+opt_sensor_ccd,optica,Sensor de imagen digital,6,cmp_ci;opt_lente_acromatica
+opt_litografia_uv_profunda,optica,Fuente ultravioleta profunda,6,opt_laser;opt_recubrimientos
+opt_litografia_euv,optica,Fuente ultravioleta extrema (EUV),6,opt_litografia_uv_profunda;opt_espejo_multicapa;cie_plasma
+opt_espejo_multicapa,optica,Espejos multicapa de precisión atómica,6,opt_recubrimientos;ins_interferometro
+ins_balanza,instrumentos,Balanza,2,sup_palanca;cie_aritmetica
+ins_patrones_medida,instrumentos,Patrones de peso y longitud,2,ins_balanza;eco_leyes
+ins_reloj_agua,instrumentos,Reloj de agua,2,mat_ceramica;cie_astronomia
+ins_reloj_mecanico,instrumentos,Reloj mecánico,3,ind_forja;cie_geometria
+ins_reloj_pendulo,instrumentos,Reloj de péndulo,3,ins_reloj_mecanico;cie_metodo
+ins_cronometro,instrumentos,Cronómetro marino,4,ins_reloj_pendulo;met_acero_crisol
+ins_termometro,instrumentos,Termómetro de mercurio,4,opt_vidrio_claro;rec_mercurio;cie_metodo
+ins_barometro,instrumentos,Barómetro,3,opt_vidrio_claro;rec_mercurio;cie_metodo
+ins_bomba_vacio,instrumentos,Bomba de vacío,3,ins_barometro;ind_torno
+ins_bomba_difusion,instrumentos,Bomba de alto vacío,5,ins_bomba_vacio;rec_mercurio;ene_red_electrica
+ins_micrometro,instrumentos,Micrómetro,4,ind_mecanizado;ins_patrones_medida
+ins_bloques_patron,instrumentos,Bloques patrón,4,ins_micrometro;met_acero_crisol
+ins_galvanometro,instrumentos,Galvanómetro,4,cie_electromagnetismo;met_trefilado
+ins_interferometro,instrumentos,Interferómetro,4,opt_vidrio_optico;cie_electromagnetismo
+ins_osciloscopio,instrumentos,Osciloscopio,5,cmp_tubo_catodico;cmp_amplificador
+ins_espectrometro_masas,instrumentos,Espectrómetro de masas,5,ins_bomba_difusion;cie_electromagnetismo
+ins_difraccion_rx,instrumentos,Difracción de rayos X,5,med_rayosx;cie_cristalografia
+ins_oscilador_cuarzo,instrumentos,Oscilador de cuarzo,5,rec_cuarzo;cmp_amplificador
+ins_reloj_atomico,instrumentos,Reloj atómico,5,cie_cuantica;ins_oscilador_cuarzo;ins_bomba_difusion
+ins_sismografo,instrumentos,Sismógrafo,4,ins_reloj_pendulo;cie_electromagnetismo
+cie_cristalografia,ciencia,Cristalografía,4,cie_quimica;cie_geometria
+cie_mecanica,ciencia,Mecánica clásica,4,cie_calculo;cie_astronomia
+cie_tabla_periodica,ciencia,Tabla periódica,4,cie_quimica;ins_balanza
+cie_quimica_organica,ciencia,Química orgánica,4,cie_quimica;cie_tabla_periodica
+cie_fluidos,ciencia,Mecánica de fluidos,4,cie_mecanica
+cie_aerodinamica,ciencia,Aerodinámica,5,cie_fluidos;ins_tunel_viento
+ins_tunel_viento,instrumentos,Túnel de viento,4,cie_fluidos;ene_vapor
+cie_relatividad,ciencia,Relatividad,5,cie_mecanica;cie_electromagnetismo
+cie_plasma,ciencia,Física del plasma,5,cie_electromagnetismo;ins_bomba_difusion
+cie_estado_solido,ciencia,Física del estado sólido,5,cie_cuantica;cie_cristalografia
+cie_evolucion,ciencia,Evolución y herencia,4,cie_metodo;ali_dom_animales
+cie_control,ciencia,Teoría de control,5,cie_calculo;cmp_amplificador
+cie_geologia,ciencia,Geología,4,cie_metodo;sup_mineria
+cie_meteorologia,ciencia,Meteorología,4,ins_barometro;ins_termometro;tra_telegrafo
+cie_criptografia,ciencia,Criptografía moderna,6,cie_info;cmp_ci
+quim_nitrocelulosa,quimica,Nitrocelulosa,4,quim_nitracion;rec_fibras
+quim_polvora,quimica,Pólvora negra,3,rec_salitre;rec_azufre;ene_carbon_vegetal
+quim_nitroglicerina,quimica,Nitroglicerina y dinamita,4,quim_nitracion;quim_jabon
+quim_jabon,quimica,Jabón,2,rec_caza;ene_lena;mat_ceramica
+quim_destilacion,quimica,Alambique y destilación,3,mat_cobre;ali_conserva
+quim_vulcanizacion,quimica,Caucho vulcanizado,4,rec_latex;rec_azufre;cie_quimica
+quim_aire_liquido,quimica,Licuación y separación del aire,4,cie_termodinamica;ind_compresor
+quim_oxigeno_industrial,quimica,Oxígeno industrial,4,quim_aire_liquido
+quim_acido_nitrico,quimica,Ácido nítrico por oxidación de amoníaco,5,quim_haber_bosch;quim_catalizadores
+quim_polietileno,quimica,Polietileno,5,quim_cracking;ind_alta_presion
+quim_pvc,quimica,PVC,5,quim_cracking;quim_cloro_alcali
+quim_epoxi,quimica,Resina epoxi,5,quim_petroquimica;quim_cloro_alcali
+quim_silicona,quimica,Siliconas,5,mat_silicio_metalurgico;cie_quimica_organica
+quim_teflon,quimica,Fluoropolímeros,5,quim_petroquimica;quim_cloro_alcali
+quim_silice_sintetica,quimica,Sílice sintética ultrapura,5,mat_silicio_ultrapuro;quim_oxigeno_industrial
+quim_gases_electronicos,quimica,Gases de pureza electrónica,6,quim_aire_liquido;mat_silicio_ultrapuro
+quim_agua_ultrapura,quimica,Agua ultrapura,6,quim_osmosis;ali_cloro
+quim_osmosis,quimica,Membranas de ósmosis inversa,6,quim_petroquimica;ind_alta_presion
+mat_laton,materiales,Latón,2,mat_cobre;rec_mineral_zinc
+mat_porcelana,materiales,Porcelana,3,mat_horno_alfarero;rec_cuarzo
+mat_hormigon_romano,materiales,Hormigón de cal,2,mat_mortero;rec_piedra
+mat_refractarios,materiales,Ladrillos refractarios,4,mat_ladrillo;cie_quimica
+mat_imanes_acero,materiales,Imanes de acero,4,mat_acero;cie_electromagnetismo
+mat_imanes_neodimio,materiales,Imanes de neodimio,6,rec_tierras_raras;cie_estado_solido;met_pulvimetalurgia
+mat_carburo_tungsteno,materiales,Carburo de tungsteno,5,rec_tungsteno;met_pulvimetalurgia
+mat_diamante_sintetico,materiales,Diamante sintético,5,rec_grafito;ind_alta_presion
+mat_fibra_carbono,materiales,Fibra de carbono,6,tex_nylon;ene_red_electrica;quim_epoxi
+mat_superaleaciones,materiales,Superaleaciones de níquel,5,mat_aleaciones;ind_fundicion_vacio
+mat_ceramica_tecnica,materiales,Cerámica técnica,5,mat_porcelana;met_pulvimetalurgia
+mat_arseniuro_galio,materiales,Semiconductores compuestos,6,cie_estado_solido;ins_bomba_difusion
+mat_monocristal,materiales,Monocristal de silicio,5,mat_silicio_ultrapuro;cie_cristalografia
+mat_oblea,materiales,Oblea pulida,5,mat_monocristal;ind_sierra_diamante
+met_pulvimetalurgia,metalurgia,Pulvimetalurgia,5,mat_acero;ene_red_electrica
+met_temple,metalurgia,Temple y revenido,3,mat_acero;rec_agua
+met_siemens_martin,metalurgia,Horno de hogar abierto,4,mat_refractarios;mat_coque;mat_acero
+met_convertidor_oxigeno,metalurgia,Convertidor de oxígeno,5,quim_oxigeno_industrial;mat_bessemer
+met_colada_continua,metalurgia,Colada continua,5,met_convertidor_oxigeno;ind_maq_electrica
+met_soldadura_electrica,metalurgia,Soldadura eléctrica,5,ene_red_electrica;mat_acero
+met_galvanizado,metalurgia,Galvanizado,4,rec_mineral_zinc;mat_acero
+met_cianuracion,metalurgia,Extracción química de oro,4,cie_quimica;rec_oro
+min_galerias,mineria,Galerías entibadas,2,sup_mineria;rec_madera
+min_drenaje,mineria,Drenaje de minas,3,min_galerias;ene_rueda_hidraulica
+min_bomba_atmosferica,mineria,Bomba de vapor atmosférica,4,min_galerias;mat_hierro_colado;ene_carbon_mineral
+min_voladura,mineria,Voladura de roca,3,quim_polvora;min_galerias
+min_rieles,mineria,Vagonetas sobre rieles,3,min_galerias;sup_rueda
+min_lampara_seguridad,mineria,Lámpara de seguridad,4,met_trefilado;cie_quimica
+min_perforadora_neumatica,mineria,Perforadora neumática,4,ind_compresor;met_acero_crisol
+min_prospeccion_sismica,mineria,Prospección sísmica,5,ins_sismografo;quim_explosivos;cie_geologia
+min_tajo_abierto,mineria,Minería a cielo abierto,5,quim_nitroglicerina;ene_motor_combustion
+min_plataforma_marina,mineria,Plataforma petrolera marina,5,ene_perforacion;met_soldadura_electrica;min_prospeccion_sismica
+min_perforacion_horizontal,mineria,Perforación horizontal y fractura,6,min_prospeccion_sismica;cmp_sensores;ene_perforacion
+ind_engranajes,industria,Engranajes metálicos,3,ind_forja;cie_geometria
+ind_rodamientos,industria,Rodamientos de bolas,4,met_acero_crisol;ind_mecanizado
+ind_compresor,industria,Compresor de aire,4,ene_vapor;ind_mecanizado
+ind_hidraulica,industria,Prensa hidráulica,4,cie_fluidos;ind_mecanizado
+ind_alta_presion,industria,Reactores de alta presión,5,quim_haber_bosch;met_soldadura_electrica
+ind_fresadora,industria,Fresadora,4,ind_mecanizado;met_acero_crisol
+ind_rectificadora,industria,Rectificadora,4,ind_fresadora;ins_micrometro
+ind_sierra_diamante,industria,Corte con diamante,5,rec_diamante;ind_maq_electrica
+ind_tornillo_normalizado,industria,Tornillos normalizados,4,ind_mecanizado;ins_patrones_medida
+ind_fundicion_vacio,industria,Fundición al vacío,5,ins_bomba_difusion;met_horno_electrico
+ind_inyeccion_plastico,industria,Inyección de plásticos,5,ind_hidraulica;quim_petroquimica
+ind_plc,industria,Controlador lógico programable,6,cmp_ci;ind_montaje
+ind_impresion_3d,industria,Impresión 3D,6,ind_cnc;opt_laser;mat_polimeros
+ind_cad,industria,Diseño asistido por computadora,6,cmp_computadora;cie_geometria
+ind_sala_limpia,industria,Sala limpia,6,ind_filtro_hepa;ind_calidad
+ind_filtro_hepa,industria,Filtro de alta eficiencia,5,mat_fibra_vidrio;ind_maq_electrica
+ene_turbina_vapor,energia,Turbina de vapor,4,ene_vapor;ind_mecanizado;cie_termodinamica
+ene_motor_electrico,energia,Motor eléctrico,4,cie_electromagnetismo;met_trefilado;ene_baterias
+ene_transformador,energia,Transformador,4,ene_generador;met_laminado
+ene_corriente_alterna,energia,Corriente alterna,4,ene_generador;ene_transformador
+ene_lampara_incandescente,energia,Lámpara incandescente,4,ins_bomba_vacio;ene_generador;opt_vidrio_claro
+ene_gas_alumbrado,energia,Gas de alumbrado,4,mat_coque;mat_hierro_colado
+ene_motor_diesel,energia,Motor diésel,4,cie_termodinamica;ind_rectificadora
+ene_turbina_gas,energia,Turbina de gas,5,mat_superaleaciones;cie_aerodinamica
+ene_ciclo_combinado,energia,Ciclo combinado,6,ene_turbina_gas;ene_turbina_vapor;rec_gas
+ene_enriquecimiento,energia,Enriquecimiento de uranio,5,rec_uranio;cie_fisica_nuclear;quim_teflon
+ene_reactor_agua,energia,Reactor de agua ligera,6,ene_fision;ene_enriquecimiento;ene_turbina_vapor
+ene_bateria_plomo,energia,Batería de plomo,4,met_plomo;quim_acido_sulfurico;ene_baterias
+ene_bateria_litio,energia,Batería de ion litio,6,rec_litio;rec_grafito;quim_petroquimica;cie_estado_solido
+ene_pila_combustible,energia,Pila de combustible,6,quim_teflon;quim_catalizadores;ene_hidrogeno
+ene_hidrogeno,energia,Hidrógeno por electrólisis,4,ene_generador;cie_quimica
+ene_hvdc,energia,Transmisión en corriente continua,6,cmp_electronica_potencia;ene_red_electrica
+ene_red_inteligente,energia,Red eléctrica inteligente,6,ene_hvdc;cmp_redes;ene_bateria_litio
+ene_geotermica,energia,Energía geotérmica,5,ene_perforacion;ene_turbina_vapor
+con_adobe,construccion,Adobe,1,rec_arcilla;rec_fibras
+con_muralla,construccion,Murallas de piedra,2,rec_piedra;sup_palanca;eco_liderazgo
+con_arco,construccion,Arco de piedra,2,cie_geometria;con_cantera
+con_cantera,construccion,Cantería,2,rec_piedra;mat_cobre
+con_boveda,construccion,Bóveda y cúpula,2,con_arco;mat_mortero
+con_grua,construccion,Grúa de madera,2,sup_polea;sup_rueda
+con_cerchas,construccion,Cerchas de madera,2,cie_geometria;rec_madera
+con_arbotante,construccion,Arbotantes,3,con_boveda;con_grua
+con_puente_hierro,construccion,Puente de hierro,4,mat_hierro_colado;con_arco
+con_puente_colgante,construccion,Puente colgante,4,met_trefilado;cie_mecanica
+con_ascensor,construccion,Ascensor seguro,4,sup_polea;met_trefilado;ene_vapor
+con_estructura_acero,construccion,Estructura de acero,4,mat_bessemer;met_laminado
+con_rascacielos,construccion,Rascacielos,5,con_estructura_acero;con_ascensor;ene_red_electrica
+con_presa,construccion,Presa de hormigón,5,mat_hormigon_armado;cie_fluidos;con_grua_torre
+con_grua_torre,construccion,Grúa torre,5,con_estructura_acero;ene_motor_electrico
+con_pretensado,construccion,Hormigón pretensado,5,mat_hormigon_armado;met_trefilado
+con_tuneladora,construccion,Tuneladora,5,ind_hidraulica;mat_carburo_tungsteno;ene_motor_electrico
+con_climatizacion,construccion,Climatización,5,ali_refrigeracion;ene_motor_electrico
+con_antisismica,construccion,Construcción antisísmica,6,cie_control;con_estructura_acero;ins_sismografo
+con_vidrio_flotado,construccion,Vidrio flotado,5,opt_vidrio_claro;rec_mineral_estano;rec_gas
+cmp_diodo_vacio,electronica,Válvula de diodo,5,ene_lampara_incandescente;ins_bomba_vacio
+cmp_triodo,electronica,Válvula de triodo,5,cmp_diodo_vacio
+cmp_amplificador,electronica,Amplificador electrónico,5,cmp_triodo
+cmp_tubo_catodico,electronica,Tubo de rayos catódicos,5,cmp_diodo_vacio;cie_electromagnetismo
+cmp_diodo_semiconductor,electronica,Diodo semiconductor,5,cie_estado_solido;mat_monocristal
+cmp_dopaje,electronica,Dopaje de semiconductores,5,cie_estado_solido;mat_oblea
+cmp_implantacion_ionica,electronica,Implantación iónica,6,cmp_dopaje;ins_espectrometro_masas
+cmp_oxidacion_termica,electronica,Oxidación térmica del silicio,5,mat_oblea;quim_oxigeno_industrial
+cmp_mosfet,electronica,Transistor MOSFET,6,cmp_dopaje;cmp_oxidacion_termica;cmp_transistor
+cmp_cmos,electronica,Lógica CMOS,6,cmp_mosfet;cie_logica_boole
+cmp_mascara,electronica,Fotomáscara,6,opt_vidrio_optico;cmp_fotorresina;cmp_haz_electrones
+cmp_haz_electrones,electronica,Escritura por haz de electrones,6,opt_microscopio_electronico
+cmp_stepper,electronica,Escáner de litografía,6,cmp_litografia;opt_litografia_uv_profunda;ins_interferometro
+cmp_escaner_euv,electronica,Escáner EUV,6,cmp_stepper;opt_litografia_euv
+cmp_grabado_plasma,electronica,Grabado por plasma,6,cie_plasma;quim_gases_electronicos
+cmp_cvd,electronica,Deposición química de vapor,6,quim_gases_electronicos;ins_bomba_difusion
+cmp_cmp_pulido,electronica,Pulido químico-mecánico,6,mat_oblea;cie_quimica
+cmp_interconexion_cobre,electronica,Interconexiones de cobre,6,cmp_cvd;cmp_cmp_pulido;met_refino_electrolitico
+cmp_encapsulado,electronica,Encapsulado de chips,6,quim_epoxi;rec_oro;cmp_ci
+cmp_finfet,electronica,Transistor de aleta (FinFET),6,cmp_cmos;cmp_stepper;cmp_grabado_plasma
+cmp_nodo_avanzado,electronica,Chip de nodo avanzado,6,cmp_finfet;cmp_escaner_euv;cmp_interconexion_cobre;ind_sala_limpia;quim_agua_ultrapura
+cmp_resistor,electronica,Resistores,5,rec_grafito;mat_ceramica_tecnica
+cmp_condensador,electronica,Condensadores,5,mat_aluminio;mat_polimeros
+cmp_condensador_ceramico,electronica,Condensador cerámico multicapa,6,mat_ceramica_tecnica;cmp_condensador
+cmp_inductor,electronica,Inductores,5,met_trefilado;cie_electromagnetismo
+cmp_laminado_fr4,electronica,Laminado de vidrio y epoxi,5,mat_fibra_vidrio;quim_epoxi;met_refino_electrolitico
+cmp_pcb_multicapa,electronica,Circuito impreso multicapa,6,cmp_pcb;cmp_laminado_fr4;ind_cnc_taladro
+ind_cnc_taladro,industria,Taladrado automático de precisión,6,mat_carburo_tungsteno;ind_plc
+cmp_soldadura_reflujo,electronica,Soldadura por reflujo,6,cmp_pcb;rec_mineral_estano
+cmp_electronica_potencia,electronica,Electrónica de potencia,6,cmp_mosfet;ene_transformador
+cmp_led,electronica,LED,6,mat_arseniuro_galio;cmp_diodo_semiconductor
+cmp_lcd,electronica,Pantalla de cristal líquido,6,cmp_mosfet;con_vidrio_flotado;cie_quimica_organica
+cmp_oled,electronica,Pantalla OLED,6,cmp_lcd;cmp_led
+cmp_disco_magnetico,electronica,Disco duro magnético,5,cmp_amplificador;cmp_valvulas_pc;ind_rodamientos
+cmp_dram,electronica,Memoria DRAM,6,cmp_cmos;cmp_condensador
+cmp_flash,electronica,Memoria flash,6,cmp_mosfet;cmp_cvd
+cmp_ssd,electronica,Unidad de estado sólido,6,cmp_flash;cmp_microprocesador
+cmp_gpu,electronica,Procesador gráfico,6,cmp_microprocesador;cmp_dram
+cmp_supercomputadora,electronica,Supercomputadora,6,cmp_gpu;cmp_redes
+cmp_qubit,electronica,Computadora cuántica experimental,6,cie_info;ins_criogenia;cmp_cvd
+ins_criogenia,instrumentos,Criogenia de helio,5,quim_aire_liquido;cie_cuantica
+sof_codigo_maquina,software,Código de máquina,5,cmp_valvulas_pc
+sof_ensamblador,software,Ensamblador,5,sof_codigo_maquina
+sof_compilador,software,Compilador,5,sof_ensamblador;cmp_lenguajes
+sof_algoritmos,software,Algoritmos y complejidad,5,cie_logica_boole;cmp_valvulas_pc
+sof_tiempo_compartido,software,Tiempo compartido,6,sof_compilador;cmp_transistor
+sof_base_relacional,software,Base de datos relacional,6,sof_tiempo_compartido;cmp_disco_magnetico
+sof_interfaz_grafica,software,Interfaz gráfica,6,cmp_so;cmp_pantallas
+sof_conmutacion_paquetes,software,Conmutación de paquetes,6,sof_tiempo_compartido;cie_info;tra_telefono
+sof_tcpip,software,Protocolos TCP/IP,6,sof_conmutacion_paquetes
+sof_clave_publica,software,Criptografía de clave pública,6,cie_criptografia;sof_algoritmos
+sof_web,software,Web y navegador,6,sof_tcpip;sof_interfaz_grafica
+sof_comercio_electronico,software,Comercio electrónico,6,sof_web;sof_clave_publica;sof_base_relacional
+sof_buscador,software,Buscador web,6,sof_web;sof_base_relacional
+sof_virtualizacion,software,Virtualización,6,cmp_so;cmp_microprocesador
+sof_nube,software,Computación en la nube,6,sof_virtualizacion;sof_web;tra_cable_fibra
+sof_redes_neuronales,software,Redes neuronales,6,sof_algoritmos;cie_estadistica;cie_calculo
+sof_aprendizaje_profundo,software,Aprendizaje profundo,6,sof_redes_neuronales;cmp_gpu
+sof_modelos_lenguaje,software,Modelos de lenguaje,6,sof_aprendizaje_profundo;sof_nube
+sof_cadena_bloques,software,Cadena de bloques,6,sof_clave_publica;sof_tcpip
+tra_silla_estribo,transporte,Silla y estribo,3,ali_dom_animales;ind_forja
+tra_timon_codaste,transporte,Timón de codaste,3,tra_barco_vela;ind_forja
+tra_esclusa,transporte,Canales con esclusas,3,ali_riego;con_cantera
+tra_globo,transporte,Globo aerostático,4,sup_telar;cie_metodo
+tra_bicicleta,transporte,Bicicleta,4,quim_vulcanizacion;ind_rodamientos;met_trefilado
+tra_neumatico,transporte,Neumático,4,quim_vulcanizacion;sup_telar
+tra_helice,transporte,Hélice naval,4,cie_fluidos;tra_vapor_barco
+tra_tranvia,transporte,Tranvía y metro eléctricos,4,ene_motor_electrico;tra_ferrocarril;ene_corriente_alterna
+tra_cable_submarino,comunicaciones,Cable telegráfico submarino,4,tra_telegrafo;tra_vapor_barco;rec_latex
+tra_asfalto,transporte,Carretera asfaltada,5,ene_refinacion;tra_caminos
+tra_helicoptero,transporte,Helicóptero,5,tra_aviacion;cie_aerodinamica
+tra_avion_reaccion,transporte,Avión a reacción,5,ene_turbina_gas;tra_aviacion
+tra_autopista,transporte,Autopista,5,tra_asfalto;tra_automovil
+tra_submarino,transporte,Submarino,4,ene_bateria_plomo;ene_motor_electrico;con_estructura_acero
+tra_tren_alta_velocidad,transporte,Tren de alta velocidad,6,tra_tranvia;cmp_electronica_potencia;cie_aerodinamica
+tra_auto_electrico,transporte,Automóvil eléctrico moderno,6,ene_bateria_litio;mat_imanes_neodimio;cmp_electronica_potencia;tra_automovil
+tra_dron,transporte,Dron,6,ene_bateria_litio;cmp_sensores;mat_imanes_neodimio
+tra_conduccion_autonoma,transporte,Conducción autónoma,6,sof_aprendizaje_profundo;cmp_sensores;tra_automovil
+tra_radar,comunicaciones,Radar,5,tra_radio;cmp_tubo_catodico
+tra_microondas,comunicaciones,Enlaces de microondas,5,tra_radar
+tra_modulacion_fm,comunicaciones,Modulación de frecuencia,5,tra_radio;cmp_amplificador
+tra_conmutacion_automatica,comunicaciones,Central telefónica automática,5,tra_telefono;cmp_reles_tubos
+tra_cable_fibra,comunicaciones,Red de fibra óptica,6,opt_fibra_optica;cmp_led
+tra_red_celular,comunicaciones,Red celular,6,tra_microondas;cmp_microprocesador;tra_conmutacion_automatica
+tra_wifi,comunicaciones,Red inalámbrica local,6,tra_microondas;sof_tcpip;cmp_cmos
+tra_telefono_inteligente,comunicaciones,Teléfono inteligente,6,tra_red_celular;ene_bateria_litio;cmp_lcd;cmp_flash;opt_sensor_ccd;sof_web
+mil_honda,militar,Honda y jabalina,1,sup_cuerdas;sup_tallado
+mil_escudo,militar,Escudo y armadura de cuero,1,rec_pieles;rec_madera
+mil_espada_bronce,militar,Espada de bronce,2,mat_bronce;ind_taller
+mil_carro_guerra,militar,Carro de guerra,2,tra_carro;mat_bronce
+mil_formacion,militar,Formaciones de infantería,2,eco_liderazgo;mil_escudo
+mil_asedio,militar,Máquinas de asedio,2,sup_polea;cie_geometria
+mil_cota_malla,militar,Cota de malla,3,ind_forja
+mil_ballesta,militar,Ballesta,3,sup_arco;ind_forja
+mil_canon,militar,Cañón,3,quim_polvora;mat_hierro_colado
+mil_mosquete,militar,Mosquete,3,quim_polvora;ind_forja
+mil_fortaleza_abaluartada,militar,Fortaleza abaluartada,3,mil_canon;cie_geometria;con_muralla
+mil_fusil_estriado,militar,Fusil estriado,4,ind_mecanizado;mil_mosquete
+mil_ametralladora,militar,Ametralladora,4,ind_piezas;quim_nitrocelulosa
+mil_acorazado,militar,Buque acorazado,4,tra_helice;con_estructura_acero;mil_canon
+mil_tanque,militar,Tanque,5,ene_motor_combustion;met_laminado;mil_canon
+mil_avion_combate,militar,Avión de combate,5,tra_aviacion;mil_ametralladora
+mil_portaaviones,militar,Portaaviones,5,mil_acorazado;mil_avion_combate
+mil_misil_guiado,militar,Misil guiado,5,esp_cohete_liquido;esp_giroscopo;cie_control
+mil_arma_nuclear,militar,Arma nuclear,5,ene_enriquecimiento;quim_explosivos
+mil_sigilo,militar,Avión furtivo,6,tra_avion_reaccion;tra_radar;mat_fibra_carbono
+mil_intercepcion,militar,Defensa antimisiles,6,mil_misil_guiado;tra_radar;cmp_microprocesador
+med_diseccion,medicina,Anatomía por disección,3,med_cirugia;cie_imprenta
+med_circulacion,medicina,Circulación de la sangre,3,med_diseccion;cie_metodo
+med_cuarentena,medicina,Cuarentena,3,eco_leyes;med_heridas
+med_estetoscopio,medicina,Estetoscopio,4,med_circulacion;ind_torno
+med_jeringa,medicina,Jeringa hipodérmica,4,met_trefilado;opt_vidrio_claro
+med_pasteurizacion,medicina,Pasteurización,4,med_germenes;ins_termometro
+med_esterilizacion,medicina,Esterilización por vapor,4,med_germenes;ene_vapor
+med_grupos_sanguineos,medicina,Grupos sanguíneos,5,med_microscopio;med_germenes
+med_transfusion,medicina,Transfusión segura,5,med_grupos_sanguineos;med_jeringa;ali_refrigeracion
+med_vitaminas,medicina,Vitaminas,5,cie_quimica_organica;med_germenes
+med_insulina,medicina,Insulina,5,cie_bioquimica;med_jeringa
+med_electrocardiograma,medicina,Electrocardiograma,5,ins_galvanometro;med_circulacion
+med_dialisis,medicina,Diálisis,5,quim_petroquimica;med_transfusion
+med_marcapasos,medicina,Marcapasos implantable,6,cmp_transistor;ene_baterias;quim_silicona;med_electrocardiograma
+med_anticonceptivos,medicina,Anticonceptivos hormonales,5,quim_farmaceutica
+med_ecografia,medicina,Ecografía,5,cmp_amplificador;cmp_tubo_catodico;rec_cuarzo
+med_adn_estructura,medicina,Estructura del ADN,5,ins_difraccion_rx;cie_bioquimica
+med_adn_recombinante,medicina,ADN recombinante,6,med_adn_estructura;med_antibioticos
+med_pcr,medicina,PCR,6,med_adn_recombinante;ind_plc
+med_secuenciacion,medicina,Secuenciación de ADN,6,med_pcr;opt_laser;cmp_computadora
+med_anticuerpos,medicina,Anticuerpos monoclonales,6,med_cultivo_celular;med_adn_recombinante
+med_cultivo_celular,medicina,Cultivo celular,5,med_esterilizacion;med_antibioticos
+med_radioterapia,medicina,Radioterapia,5,med_rayosx;cie_fisica_nuclear
+med_quimioterapia,medicina,Quimioterapia,5,quim_farmaceutica;med_microscopio
+med_endoscopia,medicina,Cirugía mínimamente invasiva,6,opt_fibra_optica;opt_sensor_ccd;med_anestesia
+med_cirugia_robotica,medicina,Cirugía robótica,6,med_endoscopia;ind_robotica
+med_crispr,medicina,Edición genética CRISPR,6,med_secuenciacion;med_adn_recombinante
+med_arnm,medicina,Vacunas de ARN mensajero,6,med_secuenciacion;med_nanoparticulas
+med_nanoparticulas,medicina,Nanopartículas lipídicas,6,quim_farmaceutica;opt_microscopio_electronico
+esp_cohete_polvora,espacio,Cohete de pólvora,3,quim_polvora;cie_papel
+esp_ecuacion_cohete,espacio,Teoría del vuelo espacial,5,cie_mecanica;cie_calculo
+esp_cohete_liquido,espacio,Cohete de combustible líquido,5,esp_ecuacion_cohete;quim_oxigeno_industrial;esp_turbobomba
+esp_turbobomba,espacio,Turbobomba,5,ene_turbina_vapor;cie_fluidos;mat_aleaciones
+esp_refrigeracion_regenerativa,espacio,Refrigeración regenerativa del motor,5,esp_cohete_liquido;met_soldadura_electrica
+esp_giroscopo,espacio,Giróscopo de guiado,5,ind_rodamientos;ene_motor_electrico
+esp_etapas,espacio,Cohete de varias etapas,5,esp_refrigeracion_regenerativa;cie_control
+esp_satelite,espacio,Satélite artificial,5,esp_etapas;tra_radio;esp_giroscopo
+esp_escudo_termico,espacio,Escudo térmico ablativo,5,quim_termoestables;cie_aerodinamica;mat_fibra_vidrio
+esp_panel_solar,espacio,Panel solar espacial,6,ene_solar;esp_satelite
+esp_soporte_vital,espacio,Soporte vital,6,quim_oxigeno_industrial;ene_baterias;cmp_transistor
+esp_traje,espacio,Traje espacial,6,tex_nylon;quim_teflon;esp_soporte_vital
+esp_vuelo_tripulado,espacio,Vuelo orbital tripulado,6,esp_etapas;esp_escudo_termico;esp_soporte_vital
+esp_hidrogeno_liquido,espacio,Motor de hidrógeno líquido,6,esp_refrigeracion_regenerativa;ene_hidrogeno;ins_criogenia
+esp_computadora_guiado,espacio,Computadora de guiado,6,cmp_ci;esp_giroscopo
+esp_acoplamiento,espacio,Encuentro y acoplamiento orbital,6,esp_vuelo_tripulado;tra_radar;esp_computadora_guiado
+esp_alunizaje,espacio,Viaje tripulado a una luna,6,esp_acoplamiento;esp_hidrogeno_liquido;esp_traje
+esp_sonda,espacio,Sonda interplanetaria,6,esp_computadora_guiado;esp_etapas;esp_rtg
+esp_rtg,espacio,Generador de radioisótopos,6,cie_fisica_nuclear;cie_estado_solido
+esp_estacion,espacio,Estación espacial,6,esp_acoplamiento;esp_panel_solar
+esp_reciclaje_agua,espacio,Reciclaje de agua y aire a bordo,6,esp_estacion;quim_osmosis
+esp_navegacion_satelital,espacio,Navegación por satélite,6,ins_reloj_atomico;esp_panel_solar;cie_relatividad
+esp_telescopio,espacio,Telescopio espacial,6,opt_telescopio_reflector;opt_sensor_ccd;esp_panel_solar
+esp_propulsion_ionica,espacio,Propulsión iónica,6,cie_plasma;esp_panel_solar
+esp_robot_planetario,espacio,Vehículo robótico planetario,6,esp_sonda;ind_robotica;esp_escudo_termico
+esp_cohete_reutilizable,espacio,Cohete reutilizable,6,esp_computadora_guiado;cie_control;ind_impresion_3d;esp_navegacion_satelital
+esp_constelacion,espacio,Constelación de satélites,6,esp_cohete_reutilizable;esp_propulsion_ionica;cmp_microprocesador
