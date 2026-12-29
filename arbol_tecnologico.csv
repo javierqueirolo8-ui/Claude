@@ -205,3 +205,68 @@ eco_banco_central,economia,Banco central,5,eco_banca;cie_estadistica
 eco_estadistica_econ,economia,Estadística económica,5,cie_estadistica;tra_telefono
 eco_plan_central,economia,Planificación central,5,eco_estadistica_econ;eco_leyes
 eco_mercados_globales,economia,Mercados financieros globales,6,cmp_redes;eco_banco_central
+rec_azufre,recursos,Azufre,1,
+rec_mineral_plomo,recursos,Mineral de plomo,1,
+quim_acido_sulfurico,quimica,Ácido sulfúrico (cámaras de plomo),4,cie_quimica;rec_azufre;rec_mineral_plomo;mat_vidrio
+quim_cloro_alcali,quimica,Cloro y álcalis por electrólisis,4,cie_quimica;rec_sal;ene_generador
+quim_soda_leblanc,quimica,Soda Leblanc,4,quim_acido_sulfurico;rec_sal;ene_carbon_mineral
+quim_soda_solvay,quimica,Soda Solvay,4,cie_quimica;rec_sal;rec_caliza;quim_acido_sulfurico
+quim_contacto,quimica,Proceso de contacto,4,quim_acido_sulfurico;cie_termodinamica
+quim_destilacion_carbon,quimica,Destilación de alquitrán de hulla,4,ene_carbon_mineral;cie_quimica;mat_coque
+quim_colorantes,quimica,Colorantes sintéticos,4,quim_destilacion_carbon;cie_quimica
+quim_nitracion,quimica,Nitración,4,quim_acido_sulfurico;cie_quimica
+quim_explosivos,quimica,Explosivos modernos,4,quim_nitracion
+quim_haber_bosch,quimica,Síntesis de amoníaco (Haber-Bosch),5,cie_termodinamica;rec_gas;ene_red_electrica;mat_acero
+quim_catalizadores,quimica,Catalizadores industriales,5,cie_quimica;mat_aleaciones
+quim_petroquimica,quimica,Petroquímica,5,ene_refinacion;cie_quimica
+quim_cracking,quimica,Craqueo catalítico,5,ene_refinacion;quim_catalizadores
+quim_termoestables,quimica,Plásticos termoestables,5,quim_petroquimica
+quim_caucho_sintetico,quimica,Caucho sintético,5,quim_petroquimica
+quim_pesticidas,quimica,Pesticidas,5,cie_bioquimica;quim_petroquimica
+quim_farmaceutica,quimica,Industria farmacéutica,5,cie_bioquimica;quim_petroquimica
+tex_huso,textil,Huso e hilado manual,1,rec_fibras;sup_cuerdas
+tex_cardado,textil,Cardado de fibras,2,tex_huso
+tex_tintes,textil,Tintes naturales,2,rec_plantas;ali_hervir
+tex_lana,textil,Cría de ovejas y lana,2,ali_dom_animales;tex_huso
+tex_rueca,textil,Rueca,3,tex_huso;sup_rueda
+tex_desmotadora,textil,Desmotadora de algodón,4,ene_rueda_hidraulica;ind_forja;rec_fibras
+tex_jenny,textil,Hiladora múltiple (jenny),4,tex_rueca;ind_forja
+tex_water_frame,textil,Hiladora hidráulica,4,tex_jenny;ene_rueda_hidraulica
+tex_mule,textil,Mule de hilado,4,tex_jenny;tex_water_frame
+tex_jacquard,textil,Telar con tarjetas (Jacquard),4,ind_telar_mec;cie_aritmetica
+tex_maquina_coser,textil,Máquina de coser,4,ind_piezas;mat_acero
+tex_rayon,textil,Rayón,4,cie_quimica;rec_fibras;quim_acido_sulfurico
+tex_nylon,textil,Nailon,5,quim_petroquimica;mat_polimeros
+tex_poliester,textil,Poliéster,5,tex_nylon
+tex_confeccion,textil,Confección industrial,5,tex_maquina_coser;ind_fabrica
+met_plomo,metalurgia,Fundición de plomo,2,mat_horno_alfarero;rec_mineral_plomo;sup_mineria
+met_acero_crisol,metalurgia,Acero de crisol,3,mat_acero;ene_carbon_vegetal
+met_coque_alto_horno,metalurgia,Alto horno con coque,4,mat_coque;mat_alto_horno
+met_pudelado,metalurgia,Pudelado,4,mat_hierro_colado;ene_carbon_mineral
+met_laminado,metalurgia,Laminado,4,ind_mecanizado;ene_vapor;mat_acero
+met_trefilado,metalurgia,Trefilado de alambre,4,met_laminado;mat_cobre
+met_refino_electrolitico,metalurgia,Refino electrolítico,4,ene_generador;cie_quimica
+met_flotacion,metalurgia,Flotación de minerales,5,cie_quimica;sup_mineria;ene_red_electrica
+met_horno_electrico,metalurgia,Horno eléctrico de arco,5,ene_red_electrica;mat_acero
+met_acero_inox,metalurgia,Acero inoxidable,5,mat_aleaciones;met_horno_electrico
+agr_azada,agricultura,Azada y palo cavador,2,sup_piedra_pulida;rec_madera
+agr_terrazas,agricultura,Terrazas de cultivo,2,agr_azada;ali_riego
+agr_invernaderos,agricultura,Invernaderos,3,mat_vidrio;ali_riego
+agr_arado_hierro,agricultura,Arado de hierro,3,ali_arado;mat_hierro
+agr_collera,agricultura,Collera para caballos,3,ene_animales_traccion;rec_pieles
+agr_molino_grano,agricultura,Molino de grano,3,ene_rueda_hidraulica;ali_dom_plantas
+agr_sembradora,agricultura,Sembradora,4,agr_arado_hierro;ind_piezas
+agr_arado_acero,agricultura,Arado de acero,4,mat_acero;agr_arado_hierro
+agr_trilladora,agricultura,Trilladora,4,ene_vapor;ind_piezas;ali_dom_plantas
+agr_segadora,agricultura,Segadora mecánica,4,agr_sembradora;ind_piezas
+agr_tractor,agricultura,Tractor,5,ene_motor_combustion;mat_acero;ind_montaje
+agr_cosechadora,agricultura,Cosechadora combinada,5,agr_tractor;agr_segadora
+agr_riego_aspersion,agricultura,Riego por aspersión,5,ene_red_electrica;mat_aluminio;ali_riego
+agr_pivote_central,agricultura,Pivote central,5,agr_riego_aspersion
+agr_goteo,agricultura,Riego por goteo,5,agr_riego_aspersion;mat_polimeros
+agr_semillas_hibridas,agricultura,Semillas híbridas,5,cie_estadistica;cie_bioquimica
+agr_revolucion_verde,agricultura,Revolución verde,5,agr_semillas_hibridas;ali_fertilizantes;agr_riego_aspersion
+agr_silos,agricultura,Silos de hormigón,5,mat_hormigon_armado;ali_graneros
+agr_ganaderia_intensiva,agricultura,Ganadería intensiva,5,ali_dom_animales;ali_refrigeracion
+agr_pesca_industrial,agricultura,Pesca industrial,5,tra_vapor_barco;ali_refrigeracion
+agr_precision,agricultura,Agricultura de precisión,6,cmp_sensores;agr_tractor;cmp_redes
