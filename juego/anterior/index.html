@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planeta propio</title>
+<meta name="claude:search" content="Juego de estrategia y gestión en el navegador: guiás a un pueblo desde la prehistoria hasta el espacio en un planeta generado al azar. Repartís trabajadores, cuidás el agua, construís obras, investigás un árbol de 573 tecnologías y después comerciás, te aliás o peleás con cuatro planetas manejados por bots. Un globo giratorio con ciudades ocupa la pantalla, sobre verde azulado y coral. Estilo Civilization o juego 4X, en tiempo real.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700;800&display=swap">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--mar:#0c4a50;--hondo:#07343a;--papel:#f1f7f4;--tinta:#08292d;--suave:#4a6a6c;--linea:#c6d8d3;--coral:#ff5f4c;--coral2:#c9301f;--sol:#ffd66b}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:var(--mar);color:var(--tinta);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:Gabarito,Figtree,system-ui,sans-serif;line-height:1.1;margin:0}
+p{margin:0}
+button,select,input{font:inherit;color:inherit}
+button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:var(--tinta);color:#fff;font-weight:600;cursor:pointer}
+button:hover:not(:disabled){background:#134a50}
+button:disabled{background:#d5e2de;color:#5b7577;cursor:default}
+button.rojo{background:var(--coral2)}button.rojo:hover:not(:disabled){background:#a32315}
+button.claro{background:#dcebe6;color:var(--tinta)}button.claro:hover:not(:disabled){background:#c9ded7}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+select,input[type=text],input[type=search]{width:100%;min-height:44px;padding:8px 12px;border:1.5px solid #7d9a9a;border-radius:10px;background:#fff}
+[hidden]{display:none!important}
+
+#inicio{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--mar)}
+#inicio .cielo{position:relative;overflow:hidden;background:var(--hondo);min-height:320px}
+#inicio .cielo canvas{position:absolute;width:min(125%,900px);aspect-ratio:1;left:-22%;top:50%;transform:translateY(-50%)}
+#inicio form{background:var(--papel);padding:clamp(24px,5vw,56px) max(4vw,16px);display:grid;gap:20px;align-content:center}
+#inicio h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+#inicio form>p{max-width:52ch;color:var(--suave)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+legend,.rot{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.raza{display:block;padding:12px 14px;border:2px solid var(--linea);border-radius:12px;background:#fff;cursor:pointer}
+.raza input{position:absolute;opacity:0}
+.raza:has(:checked){border-color:var(--coral2);background:#fff1ee}
+.raza:has(:focus-visible){outline:3px solid var(--coral);outline-offset:2px}
+.raza b{font:700 19px Gabarito,sans-serif}.raza span{display:block;font-size:14px;line-height:1.35;color:var(--suave)}
+
+#juego{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:8px max(2vw,16px);background:var(--hondo);color:#fff}
+header h1{font-size:22px}header .num{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+header small{display:block;font-size:13px;line-height:1.2;color:#b7d2ce}
+#vel{margin-left:auto;display:flex;gap:4px}
+#vel button{background:#14545a;padding:8px 14px}#vel button[aria-pressed=true]{background:var(--sol);color:var(--tinta)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+#escena{position:sticky;top:60px;height:calc(100vh - 60px);display:grid;grid-template-rows:minmax(0,1fr) auto;color:#fff;overflow:hidden;background:var(--mar)}
+#orbe{position:relative;display:grid;place-items:center;overflow:hidden}
+#globo{width:min(92%,64vh,620px);aspect-ratio:1}
+#estado{position:absolute;left:16px;top:16px;right:16px;display:flex;flex-wrap:wrap;gap:6px}
+#estado span{background:var(--coral2);border-radius:8px;padding:4px 12px;font-weight:600;font-size:15px}
+#cronica{background:var(--hondo);padding:14px max(1.5vw,16px);height:176px;overflow-y:auto}
+#cronica ol{list-style:none;margin:0;padding:0}
+#cronica li{display:grid;grid-template-columns:52px minmax(0,1fr);font-size:15px;padding:3px 0;color:#d5e6e2}
+#cronica li i{font-style:normal;color:#93b8b4;font-variant-numeric:tabular-nums}
+#cronica .mal{color:#ffb3a8}#cronica .era{color:var(--sol);font-weight:700}#cronica .bien{color:#c9f0d2}
+#lado{background:var(--papel);padding-bottom:40px}
+#tablero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--linea);border-bottom:1px solid var(--linea)}
+#tablero div{background:#fff;padding:12px 14px}
+#tablero span{font-size:14px;color:var(--suave);display:block}
+#tablero .num{font-size:clamp(19px,2.3vw,27px);font-weight:700;display:block;font-variant-numeric:tabular-nums}
+#tablero .alerta .num{color:var(--coral2)}
+#tablero small{font-size:13px;color:var(--suave);display:block;line-height:1.3}
+nav{display:flex;overflow-x:auto;padding:0 8px;border-bottom:1px solid var(--linea);position:sticky;top:60px;background:var(--papel);z-index:3}
+nav button{flex:1 0 auto;background:none;color:var(--suave);border-radius:0;padding:12px 10px;border-bottom:4px solid transparent}
+nav button:hover:not(:disabled){background:#e2eeea}
+nav button[aria-selected=true]{color:var(--tinta);border-color:var(--coral)}
+#panel{padding:20px max(2vw,16px);display:grid;gap:22px}
+#panel h2{font-size:23px;margin-bottom:4px}
+.nota{color:var(--suave);font-size:15px;max-width:62ch}
+.fila{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.lista{display:grid;gap:0}.lista>*{padding:12px 0;border-top:1px solid var(--linea)}
+.barra{height:10px;border-radius:5px;background:#d5e4df;overflow:hidden}.barra i{display:block;height:100%;background:var(--mar);border-radius:5px}
+.barra.r i{background:var(--coral)}
+.linea{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 5.5em;gap:12px;align-items:center;padding:5px 0;font-size:15px}
+.linea b{text-align:right;font-variant-numeric:tabular-nums}
+.trab{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:8px 0;border-top:1px solid var(--linea)}
+.trab output{font:700 19px Gabarito,sans-serif}.trab small{color:var(--suave);font-size:14px}
+input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:var(--coral2);margin:0}
+.llave{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600;cursor:pointer}.llave input{width:22px;height:22px;accent-color:var(--coral2)}
+.tec b{display:block;line-height:1.3}.tec small{color:var(--suave);font-size:14px}
+.pct{font:700 19px Gabarito,sans-serif;min-width:3em;text-align:right}
+.dest{background:var(--sol);border-radius:14px;padding:16px}
+.dest .barra{background:#e0b440}
+.mundo{display:grid;grid-template-columns:84px minmax(0,1fr);gap:6px 16px}
+.mundo canvas{width:84px;height:84px}.mundo h3{font-size:20px}
+.mundo .botones{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+#hall button{display:block;width:100%;text-align:left;background:#fff;color:var(--tinta);border-radius:0;border-bottom:1px solid var(--linea);font-weight:500}
+#hall button:hover{background:#e2eeea}
+#cartel{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--tinta);color:#fff;padding:12px 20px;border-radius:12px;z-index:9;max-width:calc(100vw - 32px);font-weight:600}
+dialog{border:0;border-radius:16px;padding:24px;max-width:min(440px,calc(100vw - 32px));color:var(--tinta);background:var(--papel)}
+dialog::backdrop{background:#07343acc}dialog h2{font-size:24px;margin-bottom:8px}dialog .fila{margin-top:20px;justify-content:flex-start}
+@media(max-width:860px){
+ #inicio{grid-template-columns:minmax(0,1fr);grid-template-rows:240px auto}#inicio .cielo{min-height:0}
+ #inicio .cielo canvas{width:460px;left:50%;top:20px;transform:translateX(-50%)}
+ main{grid-template-columns:minmax(0,1fr)}#escena{position:static;height:auto}#orbe{height:min(300px,40vh)}#globo{width:min(280px,38vh)}
+ #cronica{height:112px}
+}
+@media(max-width:480px){#vel button{padding:8px 9px}#nueva{padding:8px 9px}header{padding-inline:12px}fieldset{grid-template-columns:minmax(0,1fr)}#tablero div{padding:10px}header{gap:6px 14px}nav{top:0;position:static}header h1{font-size:19px}nav button{padding:12px 8px}}
+</style>
+</head>
+<body>
+<section id="inicio" hidden>
+  <div class="cielo"><canvas id="portada" width="420" height="420" aria-hidden="true"></canvas></div>
+  <form id="alta">
+    <h1>Un planeta, un río y 120 personas</h1>
+    <p>Llevá a tu pueblo desde la prehistoria hasta las naves. El tiempo no se detiene. Si no tocás nada, tu gente se arregla sola, pero más lento y a su manera.</p>
+    <div><label class="rot" for="nombre">Nombre del planeta</label><input type="text" id="nombre" maxlength="14" value="Kelthar" autocomplete="off"></div>
+    <fieldset id="razas"><legend>Tu raza</legend></fieldset>
+    <div><button class="rojo" type="submit">Empezar</button></div>
+  </form>
+</section>
+
+<section id="juego" hidden>
+  <header>
+    <div><h1 id="hNombre"></h1><small id="hEra"></small></div>
+    <div><span class="num" id="hAno"></span><small>año</small></div>
+    <div id="vel" role="group" aria-label="Velocidad"></div>
+    <button id="nueva" type="button">Reiniciar</button>
+  </header>
+  <main>
+    <div id="escena">
+      <div id="orbe"><canvas id="globo" width="420" height="420" role="img" aria-label="Tu planeta girando"></canvas><div id="estado" role="status"></div></div>
+      <div id="cronica"><ol id="log"></ol></div>
+    </div>
+    <div id="lado">
+      <div id="tablero"></div>
+      <nav role="tablist" id="tabs"></nav>
+      <div id="panel" role="tabpanel"></div>
+    </div>
+  </main>
+</section>
+<p id="espera" style="color:#fff;padding:24px">Cargando el árbol tecnológico…</p>
+<div id="cartel" role="status" hidden></div>
+<dialog id="dlg"><h2>¿Empezar de nuevo?</h2><p>Se borra la partida actual. No se puede recuperar.</p><div class="fila"><button class="rojo" id="dSi" type="button">Borrar y empezar</button><button class="claro" id="dNo" type="button">Seguir jugando</button></div></dialog>
+<script src="sim.js"></script>
+<script src="globo.js"></script>
+<script src="pantalla.js"></script>
+</body>
+</html>
