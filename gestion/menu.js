@@ -2,7 +2,7 @@
 {
   const T = window.Mundo, D = window.Dib, IND = 'pp3-partidas', OPC = 'pp3-opciones';
   const lee = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, esc = (k, v) => { try { localStorage.setItem(k, typeof v === 'string' ? v : JSON.stringify(v)); return true; } catch { return false; } };
-  const O = Object.assign({ vol: 70, amb: 50, bot: true, texto: 1, mov: true, vel: 1, frena: true, auto: 30, vuelven: true, ideas: true, lideres: true, guia: true }, lee(OPC, {}));
+  const O = Object.assign({ vol: 70, bot: true, texto: 1, mov: true, vel: 1, frena: true, auto: 30, vuelven: true, ideas: true, lideres: true, guia: true }, lee(OPC, {}));
   const indice = () => lee(IND, []).sort((a, b) => b.c - a.c), fecha = (t) => `Año ${Math.floor(t / 40) + 1}, día ${Math.floor(t % 40) + 1}`;
   function guardar(M, id, mano) { if (!esc(`pp3-${id}`, T.guardar(M))) return false; const l = indice().filter((e) => e.id !== id); l.push({ id, mano: !!mano, raza: M.raza, pla: M.planeta, t: M.t, pob: T.pob(M), pue: M.pueblos.length, c: Date.now() }); return esc(IND, l); }
   const leer = (id) => { try { return localStorage.getItem(`pp3-${id}`); } catch { return null; } }, borrar = (id) => { try { localStorage.removeItem(`pp3-${id}`); } catch {} esc(IND, indice().filter((e) => e.id !== id)); };
@@ -15,7 +15,7 @@
   }
   const fila = (t, n, x) => `<div class="of"><div>${t}${n ? `<small>${n}</small>` : ''}</div><div>${x}</div></div>`, si = (k) => `<div class="seg"><button class="${O[k] ? 'on' : ''}" data-a="opc|${k}|1">Sí</button><button class="${O[k] ? '' : 'on'}" data-a="opc|${k}|0">No</button></div>`, elige = (k, l) => `<div class="seg">${l.map(([v, t]) => `<button class="${O[k] === v ? 'on' : ''}" data-a="opc|${k}|${v}">${t}</button>`).join('')}</div>`, desl = (k) => `<div class="de"><input type="range" min="0" max="100" step="5" value="${O[k]}" data-o="${k}" aria-label="${k === 'vol' ? 'Volumen general' : 'Ambiente'}"><span id="o-${k}">${O[k]}</span></div>`;
   const SEC = {
-    sonido: ['Sonido', () => fila('Volumen general', '', desl('vol')) + fila('Ambiente', 'Viento y graves de fondo', desl('amb')) + fila('Sonido al tocar botones', '', si('bot'))],
+    sonido: ['Sonido', () => fila('Volumen general', '', desl('vol')) + fila('Sonido al tocar botones', '', si('bot'))],
     imagen: ['Imagen', () => fila('Tamaño del texto', '', elige('texto', [[0.9, 'Chico'], [1, 'Normal'], [1.15, 'Grande']])) + (document.fullscreenEnabled ? fila('Pantalla completa', '', `<div class="seg"><button class="${document.fullscreenElement ? 'on' : ''}" data-a="full|1">Sí</button><button class="${document.fullscreenElement ? '' : 'on'}" data-a="full|0">No</button></div>`) : '') + fila('Fondo del menú en movimiento', 'Apagalo si la computadora va lenta', si('mov'))],
     juego: ['Juego', () => fila('Velocidad al entrar', '', elige('vel', [[1, 'Normal'], [3, 'Rápida'], [8, 'Muy rápida']])) + fila('Frenar cuando un grupo espera una orden', 'Después vuelve a la velocidad que tenías', si('frena')) + fila('Guardado automático', '', elige('auto', [[30, '30 s'], [120, '2 min'], [300, '5 min']])) + fila('Guía al empezar una campaña', '', si('guia'))],
     avisos: ['Avisos', () => '<p class="te">Lo que aparece en la línea de abajo. Los ataques y las muertes se avisan siempre.</p>' + fila('Grupos que vuelven', '', si('vuelven')) + fila('Ideas nuevas', '', si('ideas')) + fila('Decisiones que toman los líderes', '', si('lideres'))],

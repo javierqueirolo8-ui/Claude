@@ -71,13 +71,12 @@ gl_FragColor=vec4((o+(H(vec3(mod(gl_FragCoord.xy,311.),fract(t)*9.))-.5)*.02)*fa
   }
 
   // ---------- sonidos ----------
-  let ac, vol, viento, op = { vol: 70, amb: 50, bot: true };
+  let ac, vol, op = { vol: 70, bot: true };
   const no = (f, t, d, ti = 'triangle', v = 0.12, f2 = f) => { const o = ac.createOscillator(), g = ac.createGain(), a = ac.currentTime + t; o.type = ti; o.frequency.setValueAtTime(f, a); o.frequency.exponentialRampToValueAtTime(f2, a + d); g.gain.setValueAtTime(0.0001, a); g.gain.exponentialRampToValueAtTime(v, a + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, a + d); o.connect(g).connect(vol); o.start(a); o.stop(a + d + 0.05); };
   const S = { clic: () => no(1900, 0, 0.018, 'square', 0.012, 900), asunto: () => no(246, 0, 0.5, 'sine', 0.16), sello: () => no(95, 0, 0.14, 'sine', 0.4, 45), sale: () => no(82, 0, 0.5, 'sine', 0.35, 60), idea: () => { no(294, 0, 0.9, 'sine', 0.1); no(440, 0.12, 1, 'sine', 0.08); }, mal: () => no(98, 0, 0.9, 'triangle', 0.25, 73), cae: () => no(110, 0, 2, 'sine', 0.3, 40) };
   function abre() { ac ||= new (window.AudioContext || window.webkitAudioContext)(); if (!vol) { vol = ac.createGain(); vol.connect(ac.destination); } if (ac.state === 'suspended') ac.resume(); }
-  function ajusta(o) { op = o; if (!vol) return; vol.gain.value = o.vol / 100; if (viento) viento.gain.setTargetAtTime((o.amb / 100) * 0.5, ac.currentTime, 0.4); }
+  function ajusta(o) { op = o; if (!vol) return; vol.gain.value = o.vol / 100; }
   // Viento filtrado y tres graves que respiran: el fondo del juego.
-  function ambiente() { try { abre(); if (viento) return; viento = ac.createGain(); viento.gain.value = 0; viento.connect(vol); const n = ac.sampleRate * 5, b = ac.createBuffer(1, n, ac.sampleRate), d = b.getChannelData(0); let y = 0; for (let i = 0; i < n; i++) d[i] = (y = y * 0.985 + (Math.random() * 2 - 1) * 0.1) * Math.min(1, i / 9000, (n - i) / 9000); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; s.loop = true; f.type = 'bandpass'; f.frequency.value = 340; f.Q.value = 0.7; g.gain.value = 0.55; s.connect(f).connect(g).connect(viento); s.start(); const ola = (p, v, c) => { const o = ac.createOscillator(), h = ac.createGain(); o.frequency.value = v; h.gain.value = c; o.connect(h).connect(p); o.start(); }; ola(f.frequency, 0.07, 160); for (const [q, v, r] of [[55, 0.07, 0.05], [82.6, 0.045, 0.033], [110.4, 0.028, 0.021]]) { const o = ac.createOscillator(), h = ac.createGain(); o.frequency.value = q; h.gain.value = v; ola(h.gain, r, v * 0.7); o.connect(h).connect(viento); o.start(); } ajusta(op); } catch {} }
   const suena = (k) => { if (!op.vol || (k === 'clic' && !op.bot)) return; try { abre(); vol.gain.value = op.vol / 100; S[k](); } catch {} };
-  window.Dib = { linea, mini, mapa, cerca, planetaIni, escena, suena, ajusta, ambiente, nf, dec };
+  window.Dib = { linea, mini, mapa, cerca, planetaIni, escena, suena, ajusta, nf, dec };
 }
