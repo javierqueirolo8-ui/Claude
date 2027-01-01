@@ -8,6 +8,8 @@
   G.leer = (a) => { const c = le[a.id]; if (c && performance.now() - c.t < (a.k === 'grupo' ? 1500 : 9e9)) return c.L; const L = T.leer(G.M, a); le[a.id] = { t: performance.now(), L }; return L; };
   G.estima = (i) => { const k = `${i.id}|${i.form}|${i.tac}|${i.ret}|${i.eq}|${i.lider}|${i.fase}|${i.en ? i.en.n : 0}|${i.ms.join()}`; if (!es.has(k)) { if (es.size > 40) es.clear(); es.set(k, T.estimar(G.M, i, i.ms.length > 150 ? 40 : 110)); } return es.get(k); };
 
+  window.Guia.de(() => G.M);
+
   // ---------- pintar ----------
   function pon(id, h) { if (prev[id] === h) return; const e = $(id), ac = document.activeElement, f = e.contains(ac) && (ac.dataset.a || ac.dataset.r); prev[id] = h; e.innerHTML = h; if (f) [...e.querySelectorAll('[data-a],[data-r]')].find((b) => (b.dataset.a || b.dataset.r) === f)?.focus({ preventScroll: true }); }
   function pintar(ya) { if (!G.M || en !== 'juego' || (abajo && !ya)) return; const c = $('cont'); G.ancho = Math.max(240, c.clientWidth - (innerWidth > 900 ? 36 : 24)); $('juego').classList.toggle('va', G.va); pon('tira', P.tira(G)); pon('riel', P.riel(G)); pon('asuntos', P.asuntos(G)); pon('cinta', P.cinta(G)); if (!ya && document.activeElement?.tagName === 'SELECT') return; const [a, b] = P.panel(G), v = `${G.tab}${G.inc}${G.pue}${!!G.gen}`, s = prev.v !== v; prev.v = v; pon('cab', a); pon('cont', b); if (s) c.scrollTop = 0; ventanas(); if ($('mapa')) D.mapa($('mapa'), G.M); if (G.tut >= 0) luz(); }
@@ -69,6 +71,7 @@
     ['Todo lo que pasa afuera', () => 'Cada renglón es un grupo que salió. Arriba de todo queda lo más peligroso y lo que lleva más gente.', '#panel', () => A.tab('incursiones')],
     ['Podés meterte o no', () => 'Quien guía elige formación y estrategia. Con «Manejo manual» decidís vos: quién va, en qué puesto, adelante o atrás, y con cuántas bajas se retiran.', '#modo', () => { const i = T.enCurso(G.M).find((q) => q.fase !== 'vuelta'); if (i) A.inc(i.id); }],
     ['En qué trabaja la gente', () => 'Cada recurso tiene un número de 0 a 7: cuánta gente se dedica. Tocá uno y se abre su ventana, con todo lo que se hace desde que lo traen hasta que se usa.', innerWidth > 900 ? '#t-rec' : '#panel', () => A.tab('recursos')],
+    ['Si algo no se entiende', () => 'Todo lo que tiene un signo de pregunta o puntos abajo se explica solo: pasá el mouse o tocalo. Con el botón «?» de arriba se marca todo lo que tiene explicación.', '#b-ayu', () => A.tab('resumen')],
     ['Lo que te van a preguntar', () => 'Acá llegan los problemas. Cada respuesta muestra qué chance tiene. Si no contestás a tiempo, decide quien lidera.', innerWidth > 900 ? '#asuntos' : '#t-asuntos', () => { A.tab('resumen'); }],
   ];
   function paso(n) { const c = $('caja'); document.querySelectorAll('.luz').forEach((e) => e.classList.remove('luz')); if (n >= TUT.length) { G.tut = -1; c.hidden = true; G.M.calma = false; G.M.tut = true; A.tab('resumen'); pintar(true); return; } G.tut = n; const t = TUT[n]; t[3](); pintar(true); c.innerHTML = `<h2>${t[0]}</h2><p class="se">${t[1]()}</p><div class="fil"><span>${n + 1} de ${TUT.length}</span>${n < TUT.length - 1 ? '<button class="lk" data-a="salt">Saltear</button>' : ''}<button class="bt pr1" data-a="sig">${n === TUT.length - 1 ? 'Empezar' : 'Siguiente'}</button></div>`; c.hidden = false; luz(); }
