@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Planeta propio</title>
+<meta name="claude:search" content="Simulador de gestión en español sobre un pueblo alienígena en la prehistoria. Se juega con tablas, gráficos, un mapa de relieve e informes escritos: población, reservas, prioridades, ideas y una lista de incursiones en tiempo real ordenadas por riesgo, donde se puede tomar el mando y cambiar gente, puestos, formación y retirada. Estética sobria y oscura, de simulador de PC. Campañas en planetas al azar, con partidas guardadas, opciones y menú principal con escenas en movimiento.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<canvas id="planeta" aria-hidden="true"></canvas>
+<section id="menu" hidden><div id="mIzq"></div><div id="mSub" hidden></div></section>
+<section id="llegada" hidden></section>
+<section id="juego" hidden>
+  <header id="tira"></header>
+  <nav id="riel" aria-label="Paneles"></nav>
+  <main id="panel"><div id="cab"></div><div id="cont"></div></main>
+  <aside id="asuntos" aria-label="Asuntos"></aside>
+  <footer id="cinta" role="status"></footer>
+</section>
+<div id="caja" role="dialog" aria-live="polite" hidden></div>
+<div id="tip" hidden></div>
+<div id="modal" hidden></div>
+<div id="negro"></div>
+<script src="mundo.js"></script>
+<script src="dibujo.js"></script>
+<script src="menu.js"></script>
+<script src="paneles.js"></script>
+<script src="juego.js"></script>
+</body>
+</html>
