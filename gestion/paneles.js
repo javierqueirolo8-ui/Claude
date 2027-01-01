@@ -92,10 +92,10 @@
   const min = (s) => s.charAt(0).toLowerCase() + s.slice(1), lista = (l) => l.join(', ').replace(/, ([^,]*)$/, ' y $1'), pasos = (k, n, a) => `<span class="pas"><button class="bt" data-a="${a}|-1" aria-label="Sacar gente" ${n <= 0 ? 'disabled' : ''}>−</button><b>${nf(n)}</b><button class="bt" data-a="${a}|1" aria-label="Sumar gente">+</button></span>`;
   const nomq = (q) => (q === 'explorar' ? 'Explorar' : T.REC[q]), pReal = (G) => (G.rep >= 0 ? G.M.pueblos[G.rep] : null);
   // La barra de todo junto: qué parte del trabajo se lleva cada cosa.
-  // Un color fijo por recurso, siempre en el mismo orden: vecinos que se distinguen también con daltonismo.
+  // Un color fijo por recurso. La barra y la leyenda van de mayor a menor.
   const COR = { agua: '#1469cf', lena: '#b57720', frutos: '#ac78ec', carne: '#c4625a', pescado: '#0b9c90', grano: '#766a0b', piedra: '#7a94df', arcilla: '#a64b05', hierbas: '#79a84d', mena: '#217d5a', estano: '#766cd9', mhierro: '#e37099', explorar: '#943d89' };
   function reparto(G) {
-    const M = G.M, o = T.partes(M, pReal(G)), l = Object.keys(COR).filter((q) => o[q] > 0.001); if (!l.length) return '<p class="te" style="padding:12px 0">Nadie sale a buscar nada. Solo van por agua cuando ya no dan más.</p>';
+    const M = G.M, o = T.partes(M, pReal(G)), l = Object.keys(COR).filter((q) => o[q] > 0.001).sort((a, b) => o[b] - o[a]); if (!l.length) return '<p class="te" style="padding:12px 0">Nadie sale a buscar nada. Solo van por agua cuando ya no dan más.</p>';
     return `<div class="rb">${l.map((q) => `<button data-a="ven|${q}" data-q="${q}" tabindex="-1" aria-hidden="true" style="flex:${o[q].toFixed(4)};background:${COR[q]}" data-tip="${nomq(q)}: ${pct(o[q])} del trabajo"></button>`).join('')}</div><div class="leb">${l.map((q) => `<button data-a="ven|${q}" data-q="${q}"><i class="mu" style="background:${COR[q]}"></i>${nomq(q)}<b>${pct(o[q])}</b></button>`).join('')}</div>`;
   }
   function desliza(G, q, v) { return `<div class="dz"><input type="range" min="0" max="7" step="1" value="${v}" data-r="peso|${q}" aria-label="Trabajo para ${nomq(q).toLowerCase()}, de 0 a 7"><b id="pz-${G.enV ? 'v-' : ''}${q}">${v}</b></div>`; }
